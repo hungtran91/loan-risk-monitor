@@ -1,0 +1,48 @@
+# Builds the site and takes review screenshots at 1440 and 390 px in both themes.
+# Nothing goes online: the pictures are printed into this job's log (see .github/scripts/screenshots.mjs).
+# It also checks that the site builds, until Vercel builds each preview at launch.
+name: Preview screenshots
+
+on:
+  pull_request:
+    paths:
+      - "app/**"
+      - "components/**"
+      - "lib/**"
+      - "data/**"
+      - "docs/RULES.md"
+      - "package*.json"
+      - ".github/scripts/screenshots.mjs"
+      - ".github/workflows/preview-screenshots.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: screenshots-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: package.json # engines.node
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Start the site on the runner
+        run: |
+          npm start -- -p 3000 > /tmp/next.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/ > /dev/null && exit 0; sleep 1; done
+          cat /tmp/next.log; exit 1
+      - name: Screenshots (uses the runner's own Chrome)
+        run: |
+          npm install --no-save --no-audit --no-fund playwright-core@1.63.0
+          node .github/scripts/screenshots.mjs
