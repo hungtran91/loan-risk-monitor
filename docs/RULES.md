@@ -1,7 +1,8 @@
 # Rules
 
 Approved by H on 16 December 2026: R1 to R15 in the scope, N1 to N24 in the build plan, all as
-recommended. Every pipeline step, page and test follows these. A change to any rule, or a new
+recommended. After the field check (M2), H approved the same day the changes to N13 and N14 and the
+new rules N25 and N26. Every pipeline step, page and test follows these. A change to any rule, or a new
 rule, threshold or assumption, needs H's approval first and is added here before any code uses it.
 
 Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
@@ -43,8 +44,8 @@ Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
 | N10 | Charge-offs with no date, or dated before approval | Counted in headline rates, left out of curves, counted on Methodology | Dropped everywhere |
 | N11 | "Still maturing" (R8) | Cohort less than 5 full years past its fiscal year end | Open share above 20% |
 | N12 | Term bands | Up to 5 years (≤60 months), 5–10 (61–120), 10–20 (121–240), over 20 (>240) | SBA's common terms as their own groups |
-| N13 | Business age | SBA's own categories; blanks as "Not recorded"; note that older years are mostly blank | Hide this driver for sparse cohorts |
-| N14 | Express against standard | Grouping chosen from the real sub-programme values at the field check (M2) and approved by H before M3 | Fix it from the guides now |
+| N13 | Business age | Four groups across all years, because SBA's answers changed over time. New (under 2 years, startups included): "New, Less than 1 Year old", "New Business or 2 years or less", "Startup, Loan Funds will Open Business". Existing (2 years or more): "Less than 3 years old but at least 2", "Less than 4 years old but at least 3", "Less than 5 years old but at least 4", "Existing, 5 or more years", "Existing or more than 2 years old". Change of ownership. Not recorded: "Unanswered" and blank. (changed and approved by H after M2, 16 Dec 2026) | SBA's own answers, shown separately for each period |
+| N14 | Express against standard | From the processing method (the files have no sub-programme column). Express: "SBA Express Program", "Community Express", "Patriot Express Loans", "Export Express", "SBA Express Bridge Loan". Every other method: Standard (approved by H after M2, 16 Dec 2026) | SBA Express alone against the rest |
 | N15 | Industry sectors | Census sector joins (31–33, 44–45, 48–49); blank NAICS as "Not recorded" | Each 2-digit code separate |
 | N16 | States | 50 states and DC on the map; territories in a table; blank or invalid codes left out and counted | Drop territories |
 | N17 | Lender identity | FDIC/NCUA number where present, else a cleaned lender name; shown under its latest name | Name only |
@@ -55,3 +56,5 @@ Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
 | N22 | Independent recount | validate.py recounts loans, charge-offs and dollars for FY2005, FY2015 and the latest cohort from the raw CSV with plain Python (no pandas); must match exactly or the job fails | H spot-checks one cohort by hand |
 | N23 | Speed and size | Each page's data under 250 KB; PageSpeed mobile performance and accessibility at least 90 | 400 KB and at least 85 |
 | N24 | Map and stack | us-atlas state boundaries (Census data, ISC licence); same pinned versions as UK Crime Atlas (Next 16.4.5, React 19.3.1, Recharts 3.10.1, pandas 3.1.1, Node 24, Python 3.14) | Census boundary file through mapshaper; latest versions |
+| N25 | Fixed or variable rate | Shown for FY2010 onward only, because it is blank for 95% of FY2000 to 2009 loans; blanks from FY2010 as "Not recorded" (approved by H after M2, 16 Dec 2026) | All years with a "Not recorded" bar |
+| N26 | Latest partial fiscal year | The latest cohort (FY2026 today, data to the as-of date) is shown greyed as still maturing (N11), marked as a partial year (approved by H after M2, 16 Dec 2026) | Left out until the next data update |

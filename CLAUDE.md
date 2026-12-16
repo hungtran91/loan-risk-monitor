@@ -13,8 +13,8 @@ Second flagship after UK Crime Atlas (hungtran91/uk-crime-atlas), whose conventi
 - No data yet. M3 (data step) starts only on H's yes.
 
 ## Rules
-- docs/RULES.md holds every approved rule (R1 to R15 from the scope, N1 to N24 from the build
-  plan). Follow it exactly. Any new rule, threshold or assumption, or a change to one, needs H's
+- docs/RULES.md holds every approved rule (R1 to R15 from the scope, N1 to N26 from the build
+  plan and the field check). Follow it exactly. Any new rule, threshold or assumption, or a change to one, needs H's
   approval before code uses it; add it to docs/RULES.md in the same change.
 - docs/PLAN.md holds the milestones and their acceptance checks.
 
