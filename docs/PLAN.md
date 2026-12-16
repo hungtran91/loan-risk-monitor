@@ -36,15 +36,17 @@ Acceptance:
 - the job opens a pull request with the report (N3) on manual or weekly runs; on pull requests
   that change the job's code it writes the report to the run log only
 Acceptance:
-- [ ] report covers all 3 files
-- [ ] Express grouping (N14) proposed from the real values
-- [ ] H approves the report and any rule change before M3
+- [x] report covers all 3 files
+- [x] Express grouping (N14) proposed from the real values
+- [x] H approves the report and any rule change before M3 (16 Dec: N13, N14 changed; N25, N26 added)
 
 ## M3: Pipeline
 - pipeline/schema.py column map; pipeline/ingest.py applies R1 to R15 and N5 to N22
 - pipeline/validate.py: row reconciliation by drop reason, rates in 0 to 1, curves never fall,
   independent recount (N22), privacy scan, data budget (N23)
 - pytest: one test per rule on a made-up sample file
+- outputs: data/overview.json, vintage.json, states.json, drivers.json, lenders.json, meta.json,
+  and docs/data-check.md for H's review
 Acceptance:
 - [ ] the job writes data/*.json and meta.json and opens a pull request
 - [ ] every validate check passes

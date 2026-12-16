@@ -1,10 +1,9 @@
-# Download job for the SBA 7(a) files (M1), field check report (M2).
-# M3 adds the data step.
+# Download job for the SBA 7(a) files (M1), field check report (M2) and the data step (M3).
 #
 # Rule N4: raw files hold borrower names and addresses. They stay on this runner:
 # no cache, no artifact upload, no commit. The runner is wiped when the job ends.
 # Rule N3: on a manual or weekly run with new files, the job commits the report (never
-# raw files) to a branch data/asof-YYMMDD and opens a pull request for H to merge.
+# raw files) and the page data to a branch data/asof-YYMMDD and opens a pull request for H.
 name: sba-refresh
 
 on:
@@ -23,6 +22,9 @@ on:
       - .github/workflows/sba-refresh.yml
       - pipeline/fetch.py
       - pipeline/field_check.py
+      - pipeline/schema.py
+      - pipeline/ingest.py
+      - pipeline/validate.py
       - requirements.txt
 
 permissions:
@@ -70,6 +72,23 @@ jobs:
           echo "----- END docs/field-check.md -----"
           cat docs/field-check.md >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Page data and checks (M3)
+        if: steps.fetch.outputs.new_data == 'true'
+        run: |
+          python pipeline/ingest.py --raw data/raw --out data --report docs/data-check.md
+          status=0
+          python pipeline/validate.py --raw data/raw --out data --report docs/data-check.md || status=$?
+          echo "----- BEGIN docs/data-check.md -----"
+          cat docs/data-check.md
+          echo "----- END docs/data-check.md -----"
+          for f in data/*.json; do
+            echo "----- BEGIN $f -----"
+            cat "$f"
+            echo "----- END $f -----"
+          done
+          cat docs/data-check.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
       - name: Raw files are not tracked by git (rule N4)
         run: |
           git status --porcelain --ignored -- data/raw | head -5
@@ -90,10 +109,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add docs/field-check.md
+          git add docs/field-check.md docs/data-check.md data/*.json
           python pipeline/guard.py
-          git commit -m "Field check for SBA files as of ${ASOF}"
+          git commit -m "SBA data as of ${ASOF}: field check, page data and checks"
           git push "$remote" "HEAD:refs/heads/${branch}"
           gh pr create --base main --head "$branch" \
-            --title "SBA data as of ${ASOF}: field check" \
-            --body "The weekly job found SBA files as of ${ASOF}. This adds the field check report (docs/field-check.md). Raw files are not included (rule N4)."
+            --title "SBA data as of ${ASOF}" \
+            --body "The weekly job found SBA files as of ${ASOF}. This updates the field check (docs/field-check.md), the page data (data/*.json) and the data check with every validate result (docs/data-check.md). Raw files are not included (rule N4)."

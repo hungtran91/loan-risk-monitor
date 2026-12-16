@@ -2,7 +2,7 @@
 
 Approved by H on 16 December 2026: R1 to R15 in the scope, N1 to N24 in the build plan, all as
 recommended. After the field check (M2), H approved the same day the changes to N13 and N14 and the
-new rules N25 and N26. Every pipeline step, page and test follows these. A change to any rule, or a new
+new rules N25 and N26. After the data check (M3), H approved the same day the new rules N27 to N32. Every pipeline step, page and test follows these. A change to any rule, or a new
 rule, threshold or assumption, needs H's approval first and is added here before any code uses it.
 
 Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
@@ -57,4 +57,10 @@ Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
 | N23 | Speed and size | Each page's data under 250 KB; PageSpeed mobile performance and accessibility at least 90 | 400 KB and at least 85 |
 | N24 | Map and stack | us-atlas state boundaries (Census data, ISC licence); same pinned versions as UK Crime Atlas (Next 16.4.5, React 19.3.1, Recharts 3.10.1, pandas 3.1.1, Node 24, Python 3.14) | Census boundary file through mapshaper; latest versions |
 | N25 | Fixed or variable rate | Shown for FY2010 onward only, because it is blank for 95% of FY2000 to 2009 loans; blanks from FY2010 as "Not recorded" (approved by H after M2, 16 Dec 2026) | All years with a "Not recorded" bar |
-| N26 | Latest partial fiscal year | The latest cohort (FY2026 today, data to the as-of date) is shown greyed as still maturing (N11), marked as a partial year (approved by H after M2, 16 Dec 2026) | Left out until the next data update |
+| N26 | Latest partial fiscal year | The latest cohort (FY2026 today, data to the as-of date) is shown greyed as still maturing (N11), marked as a partial year (approved by H after M2, 16 Dec 2026). The partial-year mark applies only when the data stops before the fiscal year ends; FY2026 runs to 30 Sep 2026, so it is not marked | Left out until the next data update |
+| N27 | Values the rules don't cover | A loan status, business age answer, rate type or NAICS sector that no rule covers stops the job instead of being guessed (approved by H after M3, 16 Dec 2026) | Count it as "Not recorded" and note it |
+| N28 | Rates on Risk drivers and States | Use mature cohorts only (N11), so young cohorts don't pull rates down; all-cohort figures stay in the data (approved by H after M3, 16 Dec 2026) | All cohorts |
+| N29 | Territory table (N16) | PR, GU, VI, MP and AS; PW, FM and MH (independent countries) and AE (military mail) are left out and counted (approved by H after M3, 16 Dec 2026) | All of them in the table |
+| N30 | Vintage quarter (N8) | 3 calendar months from each loan's approval date (approved by H after M3, 16 Dec 2026) | Fiscal quarters |
+| N31 | Lenders with the same name | Lenders keep separate identities (N17); where a name belongs to more than one lender, the lender's home state is shown next to it (approved by H after M3, 16 Dec 2026) | Merge lenders by name |
+| N32 | Borrower name scan (R14) | Labels the code writes itself (state codes, group names, field names) and numbers are set aside; every other output text is compared with every borrower name, and a match stops the job (approved by H after M3, 16 Dec 2026) | Compare every text, labels included |

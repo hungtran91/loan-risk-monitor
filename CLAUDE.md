@@ -8,12 +8,12 @@ Second flagship after UK Crime Atlas (hungtran91/uk-crime-atlas), whose conventi
 
 ## Current status (updated 2026-12-16)
 - M0 (repo and skeleton) and M1 (download job) merged into main on 16 Dec.
-- M2 (field check): branch claude/m2-field-check. H approved starting it on 16 Dec. Waits for H's
-  review of docs/field-check.md and any rule change it calls for.
-- No data yet. M3 (data step) starts only on H's yes.
+- M2 (field check) merged on 16 Dec with the rule changes H approved (N13, N14, N25, N26).
+- M3 (pipeline) merged on 16 Dec with the rules H approved after the data check (N27 to N32).
+- M4 (site shell, Overview and Methodology) starts only on H's yes.
 
 ## Rules
-- docs/RULES.md holds every approved rule (R1 to R15 from the scope, N1 to N26 from the build
+- docs/RULES.md holds every approved rule (R1 to R15 from the scope, N1 to N32 from the build
   plan and the field check). Follow it exactly. Any new rule, threshold or assumption, or a change to one, needs H's
   approval before code uses it; add it to docs/RULES.md in the same change.
 - docs/PLAN.md holds the milestones and their acceptance checks.
