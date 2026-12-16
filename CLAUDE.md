@@ -7,8 +7,10 @@ business age and lender. Static Next.js site; Python/pandas pipeline; free Verce
 Second flagship after UK Crime Atlas (hungtran91/uk-crime-atlas), whose conventions this repo copies.
 
 ## Current status (updated 2026-12-16)
-- M0 (repo and skeleton) built on branch claude/m0-skeleton, waiting for H's review and merge.
-- No data yet. No milestone beyond M0 is started. M1 starts only on H's yes.
+- M0 (repo and skeleton): pull request #1, checks green, waiting for H's merge.
+- M1 (download job): branch claude/m1-download, stacked on M0. H approved starting it on 16 Dec.
+  Its first run on GitHub tests whether GitHub's servers can reach data.sba.gov.
+- No data yet. M2 (field check) starts only on H's yes.
 
 ## Rules
 - docs/RULES.md holds every approved rule (R1 to R15 from the scope, N1 to N24 from the build
@@ -49,7 +51,10 @@ Vitest; Python 3.14 + pandas 3.1.1 pipeline, pytest; Node 24; Vercel Hobby.
 - `npm ci`, `npm test`, `npm run lint`, `npm run build`
 - `python -m pip install -r requirements-dev.txt`, `python -m pytest`
 - `python pipeline/guard.py` (raw-file guard)
+- `python pipeline/fetch.py --out data/raw [--force]` (download; data/raw is git-ignored, never commit it)
 
 ## Maintenance
 - CI on every pull request: web (npm test, lint), python (pytest), raw-file guard.
+- sba-refresh: manual run, Mondays 02:00 UTC, and on pull requests that change the download code.
+  Raw files stay on the runner: never add a cache, artifact upload or commit step for them (N4).
 - Dependabot weekly on Mondays (npm, pip, github-actions); next and eslint-config-next move together.
