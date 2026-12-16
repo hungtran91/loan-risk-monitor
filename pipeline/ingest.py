@@ -418,7 +418,8 @@ def drivers(df: pd.DataFrame) -> dict:
 
 def lenders(df: pd.DataFrame, national: dict[int, float]) -> dict:
     """R10, N17, N18. Columns are stored once to keep the file small (N23)."""
-    latest_name = df.sort_values("approval_date").groupby("lender")["bank_name"].last()
+    latest = df.sort_values("approval_date").groupby("lender")[["bank_name", "bank_state"]].last()
+    latest_name = latest["bank_name"]
     by = df.groupby("lender")
     size = by.size()
     big = size[size >= LENDER_MIN_LOANS].index
@@ -426,12 +427,15 @@ def lenders(df: pd.DataFrame, national: dict[int, float]) -> dict:
     mix = sub.groupby(["lender", "fy"]).size().rename("n").reset_index()
     mix["expected"] = mix["n"] * mix["fy"].map(national)
     expected = mix.groupby("lender")["expected"].sum() / mix.groupby("lender")["n"].sum()
+    clean = latest_name[big].str.upper().str.replace(r"[^0-9A-Z]+", " ", regex=True).str.strip()
+    repeated = set(clean[clean.duplicated(keep=False)].index)  # N31
     rows = []
     for key, g in sub.groupby("lender"):
         s = stats(g)
         rows.append(
             [
                 latest_name[key],
+                latest.at[key, "bank_state"].upper() if key in repeated else "",
                 key.split(":", 1)[0],
                 s["loans"],
                 s["chargeoffs"],
@@ -441,13 +445,14 @@ def lenders(df: pd.DataFrame, national: dict[int, float]) -> dict:
                 s["loss_rate"],
             ]
         )
-    rows.sort(key=lambda r: (-r[2], r[0]))
+    rows.sort(key=lambda r: (-r[3], r[0]))
     return {
         "min_loans": LENDER_MIN_LOANS,
-        "columns": ["name", "id_type", "loans", "chargeoffs", "chargeoff_rate", "expected_rate", "gap", "loss_rate"],
+        "columns": ["name", "state_if_name_repeats", "id_type", "loans", "chargeoffs", "chargeoff_rate", "expected_rate", "gap", "loss_rate"],
         "rows": rows,
         "keys_by_type": {t: int(n) for t, n in size.index.str.split(":", n=1).str[0].value_counts().items()},
         "loans_in_table": int(len(sub)),
+        "names_shared": int(len({clean[k] for k in repeated})),
     }
 
 
@@ -540,9 +545,11 @@ def report(meta: dict, overview: dict, vint: list[dict], st: dict, drv: dict, le
         f"{len(lend['rows']):,} lenders have at least {lend['min_loans']} loans and hold {lend['loans_in_table']:,} loans. "
         f"Lender identities found, by type: {kinds}."
     )
+    L.append(f"{lend['names_shared']} names belong to more than one lender; those show the lender's home state (N31).")
     L += ["", "Ten largest by loans:", "", "| Lender | ID type | Loans | Charge-off rate | Expected | Gap |", "|---|---|---:|---:|---:|---:|"]
     for r in lend["rows"][:10]:
-        L.append(f"| {r[0]} | {r[1]} | {r[2]:,} | {pct(r[4], 2)} | {pct(r[5], 2)} | {pct(r[6], 2)} |")
+        name = f"{r[0]} ({r[1]})" if r[1] else r[0]
+        L.append(f"| {name} | {r[2]} | {r[3]:,} | {pct(r[5], 2)} | {pct(r[6], 2)} | {pct(r[7], 2)} |")
     return "\n".join(L) + "\n"
 
 
@@ -589,7 +596,7 @@ def run(raw: Path, out: Path, report_path: Path) -> dict:
         "mature_years": MATURE_YEARS,
         "pandemic_fys": PANDEMIC_FYS,
         "crisis_fys": CRISIS_FYS,
-        "rules": "docs/RULES.md: R1 to R15, N1 to N26",
+        "rules": "docs/RULES.md: R1 to R15, N1 to N32",
     }
 
     out.mkdir(parents=True, exist_ok=True)

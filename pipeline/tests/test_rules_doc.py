@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RULES = (ROOT / "docs" / "RULES.md").read_text(encoding="utf-8")
-EXPECTED = [f"R{i}" for i in range(1, 16)] + [f"N{i}" for i in range(1, 27)]
+EXPECTED = [f"R{i}" for i in range(1, 16)] + [f"N{i}" for i in range(1, 33)]
 
 
 def rule_rows():

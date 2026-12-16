@@ -200,7 +200,7 @@ def check(raw: Path | None, out: Path) -> list[tuple[str, bool, str]]:
                     if s and s.get("loans", 0) < ingest.MIN_LOANS and s.get("chargeoff_rate") is not None:
                         small.append(r["group"])
     ok("Groups under 30 loans show no rate (R9)", not small, ", ".join(small[:5]))
-    ok("Lender table holds only lenders with 100+ loans (R10)", all(r[2] >= ingest.LENDER_MIN_LOANS for r in lend["rows"]))
+    ok("Lender table holds only lenders with 100+ loans (R10)", all(r[lend["columns"].index("loans")] >= ingest.LENDER_MIN_LOANS for r in lend["rows"]))
 
     # 7. N23.
     big = {p.name: p.stat().st_size for p in out.glob("*.json") if p.stat().st_size >= MAX_BYTES}

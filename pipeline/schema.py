@@ -31,6 +31,7 @@ FIELDS: dict[str, tuple[str, ...]] = {
     "processing_method": ("ProcessingMethod",),
     "rate_type": ("FixedorVariableInterestInd",),
     "bank_name": ("BankName",),
+    "bank_state": ("BankState",),
     "fdic": ("BankFDICNumber",),
     "ncua": ("BankNCUANumber",),
 }

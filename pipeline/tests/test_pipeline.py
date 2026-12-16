@@ -30,6 +30,7 @@ def loan(i: int, fy: int, status: str, **over) -> dict:
         "BorrState": ["CA", "TX", "NY", "PR", "AE"][i % 5],
         "BorrZip": str(90000 + i),
         "BankName": ["Acme Bank, N.A.", "Credit Union of Nowhere", "Lenderly Capital"][i % 3],
+        "BankState": "TX",
         "BankFDICNumber": ["1234", "", ""][i % 3],
         "BankNCUANumber": ["", "5678", ""][i % 3],
         "GrossApproval": str([40000, 150000, 900000, 2000000][i % 4]),
@@ -163,12 +164,30 @@ def test_lenders_use_fdic_then_ncua_then_name(raw, tmp_path, monkeypatch):
     ingest.run(raw, out, tmp_path / "lend.md")
     lend = load(out, "lenders")
     assert lend["keys_by_type"] == {"fdic": 1, "ncua": 1, "name": 1}
-    assert {r[1] for r in lend["rows"]} == {"fdic", "ncua", "name"}
+    assert {r[2] for r in lend["rows"]} == {"fdic", "ncua", "name"}
     names = {r[0] for r in lend["rows"]}
     assert names == {"Acme Bank, N.A.", "Credit Union of Nowhere", "Lenderly Capital"}
     for r in lend["rows"]:
-        assert r[2] >= 30
-        assert r[6] == pytest.approx(r[4] - r[5], abs=1e-6)  # gap = actual - expected (N18)
+        assert r[3] >= 30
+        assert r[7] == pytest.approx(r[5] - r[6], abs=1e-6)  # gap = actual - expected (N18)
+        assert r[1] == ""  # no name repeats here (N31)
+
+
+def test_repeated_lender_names_show_home_state(raw, tmp_path, monkeypatch):
+    monkeypatch.setattr(ingest, "LENDER_MIN_LOANS", 30)
+    for f in raw.glob("FOIA_7a_*.csv"):
+        df = pd.read_csv(f, dtype=str, keep_default_na=False)
+        other = df["BankName"] == "Lenderly Capital"
+        df.loc[other, "BankName"] = "Acme Bank, N.A."  # same name, but its own FDIC number
+        df.loc[other, "BankFDICNumber"] = "9999"
+        df.loc[other, "BankState"] = "OR"
+        df.to_csv(f, index=False)
+    out = tmp_path / "rep"
+    ingest.run(raw, out, tmp_path / "rep.md")
+    lend = load(out, "lenders")
+    acme = sorted(r[1] for r in lend["rows"] if r[0] == "Acme Bank, N.A.")
+    assert acme == ["OR", "TX"]  # N31
+    assert lend["names_shared"] == 1
 
 
 def test_lender_table_is_empty_below_100_loans(built):
