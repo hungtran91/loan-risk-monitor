@@ -1,0 +1,81 @@
+# Build plan
+
+Approved by H on 16 December 2026, with rules N1 to N24 as recommended (docs/RULES.md).
+One milestone at a time; each ends with a report and stops for H's yes. Code goes to a branch
+and a pull request; H merges. Nothing is published before M9 and H's yes.
+
+## M0: Repo and skeleton
+- Private repo hungtran91/loan-risk-monitor (N1); MIT licence; README
+- CLAUDE.md with the rules, stop points and privacy rules; docs/RULES.md; this plan
+- Next.js placeholder page with pinned versions (N24); lib/format.ts with Vitest tests
+- pipeline/guard.py raw-file guard with pytest; .gitignore blocks data/raw and raw file types
+- CI on pull requests: web (npm test, lint), python (pytest), raw-file guard; Dependabot
+Acceptance:
+- [ ] CI is green on the M0 pull request
+- [ ] no data file is in the repo
+- [ ] H reviews and merges
+
+## M1: Download job
+- .github/workflows/sba-refresh.yml: manual run plus weekly check, Mondays 02:00 UTC (N2)
+- pipeline/fetch.py reads the SBA dataset page, finds the 3 7(a) files and the dictionary,
+  checks one shared as-of date (N5), stops early if the as-of date equals data/meta.json
+- raw files on the runner only (N4); 60-minute timeout
+Acceptance:
+- [ ] a manual run on GitHub reaches data.sba.gov and downloads all 4 files
+- [ ] the log shows each file's size and the as-of date
+- [ ] nothing raw is committed, uploaded or cached
+- [ ] if GitHub's runners are blocked too: stop, and H chooses the fallback
+
+## M2: Field check (gate)
+- pipeline/profile.py writes docs/field-check.md: rows and columns per file, differences between
+  files, type, blank share, min and max, every value of the code columns, dictionary against files,
+  the scope's 42 fields and status codes marked confirmed or different
+- never prints values from name, street, city, ZIP or SBA location ID; blank share only
+- the job opens a pull request with the report (N3)
+Acceptance:
+- [ ] report covers all 3 files
+- [ ] Express grouping (N14) proposed from the real values
+- [ ] H approves the report and any rule change before M3
+
+## M3: Pipeline
+- pipeline/schema.py column map; pipeline/ingest.py applies R1 to R15 and N5 to N22
+- pipeline/validate.py: row reconciliation by drop reason, rates in 0 to 1, curves never fall,
+  independent recount (N22), privacy scan, data budget (N23)
+- pytest: one test per rule on a made-up sample file
+Acceptance:
+- [ ] the job writes data/*.json and meta.json and opens a pull request
+- [ ] every validate check passes
+- [ ] H reviews the numbers before any page is built
+
+## M4: Site shell, Overview and Methodology
+Acceptance:
+- [ ] Overview: loans, dollars approved, charge-off rate, loss rate, status mix by cohort
+- [ ] Methodology lists every rule, the as-of date and dropped rows by reason
+- [ ] every page shows the as-of date; too-small groups never show zero
+
+## M5: Vintage curves
+Acceptance:
+- [ ] one line per cohort by quarter since approval (N8, N9)
+- [ ] FY2006 to 2008 highlighted (N21); FY2020 and 2021 noted (N20); young cohorts greyed (R8, N11)
+
+## M6: State map
+Acceptance:
+- [ ] SVG map of charge-off rate by borrower state; territories in a table (N16)
+
+## M7: Risk drivers and Lenders
+Acceptance:
+- [ ] rates by sector, size, term, business age, fixed or variable, Express (R12, R13, N12 to N15)
+- [ ] lenders with 100+ loans: actual, expected and gap (R10, N17, N18), worded as outcomes
+
+## M8: Tests and QA
+Acceptance:
+- [ ] layout at 1440, 1100, 1024, 768 and 390 px in both themes
+- [ ] keyboard use of tabs and filters
+- [ ] PageSpeed mobile performance and accessibility at least 90 on the preview (N23)
+- [ ] README with screenshots
+
+## M9: Launch (only on H's yes)
+Acceptance:
+- [ ] H says yes
+- [ ] H makes the repo public and connects it to Vercel
+- [ ] live URL works

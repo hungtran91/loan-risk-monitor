@@ -1,0 +1,35 @@
+# dependencies
+/node_modules
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+
+# misc
+.DS_Store
+*.pem
+.env*
+.vercel
+npm-debug.log*
+
+# python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# SBA raw files never enter the repo (rules R14 and N4).
+# pipeline/guard.py checks the same thing in CI.
+data/raw/
+*.csv
+*.xlsx
+*.xls
+*.zip
+*.parquet
+# made-up test files are the one exception
+!pipeline/tests/fixtures/*.csv
