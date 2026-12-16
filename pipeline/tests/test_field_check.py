@@ -94,7 +94,7 @@ def test_flags_columns_that_differ(report):
 
 def test_detects_types_and_ranges(report):
     assert "| ApprovalDate | date (%m/%d/%Y) |" in report
-    assert "| GrossApproval | integer | 0% | 40 | 10,000 | 400,000 |" in report
+    assert "| GrossApproval | integer | 0% | 40 | 10000 | 400000 |" in report
 
 
 def test_dictionary_comparison(report):
@@ -110,6 +110,13 @@ def test_expected_fields_and_new_status_codes(report):
 def test_rule_checks(report):
     assert "| CHGOFF rows with no charge-off date (N10) | 5 |" in report
     assert "| Approval fiscal years | 2005 to 2005 |" in report
+    assert "| EXEMPT (open) share by approval year | 2005: 25% |" in report
+
+
+def test_finds_the_real_fiscal_year_name(tmp_path):
+    df = pd.DataFrame({"ApprovalFY": ["2001", "2002"], "LoanStatus": ["EXEMPT", "CHGOFF"]})
+    checks = dict(field_check.rule_checks(df))
+    assert checks["Approval fiscal years"] == "2001 to 2002"
 
 
 def test_private_column_detection():

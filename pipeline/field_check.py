@@ -102,6 +102,8 @@ def detect_type(nonblank: pd.Series) -> tuple[str, str, str]:
         # Long digit strings with leading zeros (codes, ZIPs) are codes, not numbers.
         if whole and cleaned.str.match(r"0\d").any():
             kind = "code (digits)"
+        if kind == "integer":
+            return kind, f"{full.min():.0f}", f"{full.max():.0f}"
         return kind, fmt_num(full.min()), fmt_num(full.max())
     best, best_share = None, 0.0
     for f in DATE_FORMATS:
@@ -135,17 +137,19 @@ def read_csv(path: Path) -> tuple[pd.DataFrame, str]:
     return df, "latin-1"
 
 
-def find(df: pd.DataFrame, wanted: str) -> str | None:
-    for c in df.columns:
-        if norm(c) == norm(wanted):
-            return c
+def find(df: pd.DataFrame, *wanted: str) -> str | None:
+    """The file's name for a column, trying each wanted spelling in turn."""
+    for w in wanted:
+        for c in df.columns:
+            if norm(c) == norm(w):
+                return c
     return None
 
 
 def rule_checks(df: pd.DataFrame) -> list[tuple[str, str]]:
     """Facts that rules N6, N7, N10, R3 and R4 depend on."""
     out: list[tuple[str, str]] = []
-    status, fy = find(df, "LoanStatus"), find(df, "ApprovalFiscalYear")
+    status, fy = find(df, "LoanStatus"), find(df, "ApprovalFY", "ApprovalFiscalYear")
     appr, chg = find(df, "ApprovalDate"), find(df, "ChargeoffDate")
     amt, asof = find(df, "GrossChargeoffAmount"), find(df, "AsOfDate")
     if fy:
@@ -169,6 +173,14 @@ def rule_checks(df: pd.DataFrame) -> list[tuple[str, str]]:
         out.append(("Rows with a charge-off amount above 0 but status not CHGOFF", f"{int(((money > 0) & not_co).sum()):,}"))
         co_zero = (~not_co) & ~(money > 0)
         out.append(("CHGOFF rows with no or zero charge-off amount", f"{int(co_zero.sum()):,}"))
+    disb, term = find(df, "FirstDisbursementDate"), find(df, "TermInMonths")
+    if disb and asof:
+        d = parse_dates(df[disb])
+        a_ = parse_dates(df[asof])
+        out.append(("First disbursement date after the as-of date", f"{int((d > a_).sum()):,}"))
+    if term:
+        t = pd.to_numeric(df[term], errors="coerce")
+        out.append(("Term of 0 months", f"{int((t == 0).sum()):,}"))
     if status and fy:
         years = pd.to_numeric(df[fy], errors="coerce")
         st = df[status].str.strip().str.upper()
