@@ -54,9 +54,9 @@ Acceptance:
 
 ## M4: Site shell, Overview and Methodology
 Acceptance:
-- [ ] Overview: loans, dollars approved, charge-off rate, loss rate, status mix by cohort
-- [ ] Methodology lists every rule, the as-of date and dropped rows by reason
-- [ ] every page shows the as-of date; too-small groups never show zero
+- [x] Overview: loans, dollars approved, charge-off rate, loss rate, status mix by cohort
+- [x] Methodology lists every rule, the as-of date and dropped rows by reason
+- [x] every page shows the as-of date; too-small groups never show zero
 
 ## M5: Vintage curves
 Acceptance:

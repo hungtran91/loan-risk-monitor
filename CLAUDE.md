@@ -10,7 +10,7 @@ Second flagship after UK Crime Atlas (hungtran91/uk-crime-atlas), whose conventi
 - M0 (repo and skeleton) and M1 (download job) merged into main on 16 Dec.
 - M2 (field check) merged on 16 Dec with the rule changes H approved (N13, N14, N25, N26).
 - M3 (pipeline) merged on 16 Dec with the rules H approved after the data check (N27 to N32).
-- M4 (site shell, Overview and Methodology) starts only on H's yes.
+- M4 (site shell, Overview and Methodology) built in pull request #9 on H's yes; waits for his review. Screenshots come from the Preview screenshots job log (nothing goes online).
 
 ## Rules
 - docs/RULES.md holds every approved rule (R1 to R15 from the scope, N1 to N32 from the build
