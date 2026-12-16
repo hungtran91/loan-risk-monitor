@@ -1,0 +1,16 @@
+{
+  "help": "Made-up test data in the shape of CKAN's package_show answer. Not real SBA data.",
+  "success": true,
+  "result": {
+    "name": "7a-504-foia",
+    "resources": [
+      {"name": "FOIA - 7(a)(FY1991-FY1999)", "url": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY1991_FY1999_asof_260930.csv"},
+      {"name": "FOIA - 7(a)(FY2000-FY2009)", "url": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2000_FY2009_asof_260930.csv"},
+      {"name": "FOIA - 7(a)(FY2010-FY2019)", "url": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2010_FY2019_asof_260930.csv"},
+      {"name": "FOIA - 7(a)(FY2020-Present)", "url": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_7a_FY2020_Present_asof_260930.csv"},
+      {"name": "FOIA - 504 (FY1991-FY2009)", "url": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_504_FY1991_FY2009_asof_260930.csv"},
+      {"name": "FOIA - 504 (FY2010-Present)", "url": "https://data.sba.gov/sites/default/files/uploaded_resources/FOIA_504_FY2010_Present_asof_260930.csv"},
+      {"name": "7(a) & 504 FOIA Data Dictionary", "url": "https://data.sba.gov/sites/default/files/uploaded_resources/7a_504_foia_data_dictionary.xlsx"}
+    ]
+  }
+}

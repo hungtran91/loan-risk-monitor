@@ -16,12 +16,14 @@ Acceptance:
 - [ ] H reviews and merges
 
 ## M1: Download job
-- .github/workflows/sba-refresh.yml: manual run plus weekly check, Mondays 02:00 UTC (N2)
-- pipeline/fetch.py reads the SBA dataset page, finds the 3 7(a) files and the dictionary,
+- .github/workflows/sba-refresh.yml: manual run plus weekly check, Mondays 02:00 UTC (N2),
+  plus a test run on any pull request that changes the download code
+- pipeline/fetch.py reads the dataset's file list (CKAN API behind the SBA dataset page),
+  finds the 3 7(a) files and the dictionary,
   checks one shared as-of date (N5), stops early if the as-of date equals data/meta.json
 - raw files on the runner only (N4); 60-minute timeout
 Acceptance:
-- [ ] a manual run on GitHub reaches data.sba.gov and downloads all 4 files
+- [ ] a run on GitHub reaches data.sba.gov and downloads all 4 files
 - [ ] the log shows each file's size and the as-of date
 - [ ] nothing raw is committed, uploaded or cached
 - [ ] if GitHub's runners are blocked too: stop, and H chooses the fallback

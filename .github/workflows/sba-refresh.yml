@@ -1,0 +1,54 @@
+# Download job for the SBA 7(a) files (milestone M1).
+# Later milestones add the field check, the data step and a pull request (N3).
+#
+# Rule N4: raw files hold borrower names and addresses. They stay on this runner:
+# no cache, no artifact upload, no commit. The runner is wiped when the job ends.
+name: sba-refresh
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Download even if the as-of date is already processed
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 2 * * 1" # N2: Mondays 02:00 UTC = 9 AM in Saigon
+  # Test run whenever the download code itself changes in a pull request.
+  pull_request:
+    paths:
+      - .github/workflows/sba-refresh.yml
+      - pipeline/fetch.py
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sba-refresh-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Download the SBA 7(a) files and the dictionary
+        id: fetch
+        env:
+          FORCE: ${{ github.event_name == 'pull_request' || inputs.force == true }}
+        run: |
+          if [ "$FORCE" = "true" ]; then
+            python pipeline/fetch.py --out data/raw --force
+          else
+            python pipeline/fetch.py --out data/raw
+          fi
+      - name: Raw files are not tracked by git (rule N4)
+        run: |
+          git status --porcelain --ignored -- data/raw | head -5
+          python pipeline/guard.py
