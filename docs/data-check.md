@@ -196,6 +196,7 @@ Left out of the map and the territory table (N16): PW 6, FM 4, MH 3, AE 2.
 ## 7. Lenders (R10, N17, N18)
 
 874 lenders have at least 100 loans and hold 1,349,108 loans. Lender identities found, by type: fdic 3,442, name 896, ncua 549.
+18 names belong to more than one lender; those show the lender's home state (N31).
 
 Ten largest by loans:
 
@@ -238,6 +239,6 @@ Ten largest by loans:
 | Recount FY2005 matches (N22) | pass | 84,425 loans, 20,675 charge-offs, $13,206,850,776.01 approved, $1,775,834,852.89 charged off |
 | Recount FY2015 matches (N22) | pass | 55,372 loans, 3,812 charge-offs, $20,314,682,100.00 approved, $617,233,831.25 charged off |
 | Recount FY2026 matches (N22) | pass | 34,655 loans, 3 charge-offs, $20,682,664,818.00 approved, $80,057.53 charged off |
-| No output text equals a borrower name | pass | 853 texts checked against 1,320,476 names; 1 of the code's own labels (such as a state code) are also used as a borrower name |
+| No output text equals a borrower name | pass | 854 texts checked against 1,320,476 names; 1 of the code's own labels (such as a state code) are also used as a borrower name |
 
 23 of 23 checks passed.
