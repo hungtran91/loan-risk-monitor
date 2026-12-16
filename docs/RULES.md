@@ -2,7 +2,7 @@
 
 Approved by H on 16 December 2026: R1 to R15 in the scope, N1 to N24 in the build plan, all as
 recommended. After the field check (M2), H approved the same day the changes to N13 and N14 and the
-new rules N25 and N26. After the data check (M3), H approved the same day the new rules N27 to N32. Every pipeline step, page and test follows these. A change to any rule, or a new
+new rules N25 and N26. After the data check (M3), H approved the same day the new rules N27 to N32. After the site shell (M4), H approved the new rules N33 to N37. Every pipeline step, page and test follows these. A change to any rule, or a new
 rule, threshold or assumption, needs H's approval first and is added here before any code uses it.
 
 Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
@@ -64,3 +64,8 @@ Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
 | N30 | Vintage quarter (N8) | 3 calendar months from each loan's approval date (approved by H after M3, 16 Dec 2026) | Fiscal quarters |
 | N31 | Lenders with the same name | Lenders keep separate identities (N17); where a name belongs to more than one lender, the lender's home state is shown next to it (approved by H after M3, 16 Dec 2026) | Merge lenders by name |
 | N32 | Borrower name scan (R14) | Labels the code writes itself (state codes, group names, field names) and numbers are set aside; every other output text is compared with every borrower name, and a match stops the job (approved by H after M3, 16 Dec 2026) | Compare every text, labels included |
+| N33 | Overview headline numbers | All cohorts (FY2000 to the latest) as the big number, with the mature-cohort figure (N11) underneath (approved by H after M4, 16 Dec 2026) | Lead with the mature-cohort figure |
+| N34 | Rules on Methodology | Each rule's approved choice in public wording, without approval notes, the owner's initial or city, and without the alternative not taken (approved by H after M4, 16 Dec 2026) | Show this file word for word, alternatives included |
+| N35 | Navigation tabs | Only pages that are built get a tab; tabs are added milestone by milestone (approved by H after M4, 16 Dec 2026) | All six tabs now, unbuilt ones marked coming soon |
+| N36 | Look | Same design as UK Crime Atlas, dark by default with a light switch (approved by H after M4, 16 Dec 2026) | Light by default |
+| N37 | Page review before launch | The Preview screenshots job builds the site on GitHub and prints desktop and phone screenshots, dark and light, into the private job log; it is the review path and a build check until Vercel is connected at launch (approved by H after M4, 16 Dec 2026) | Wait for Vercel previews at launch |
