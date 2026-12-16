@@ -1,0 +1,57 @@
+# Rules
+
+Approved by H on 16 December 2026: R1 to R15 in the scope, N1 to N24 in the build plan, all as
+recommended. Every pipeline step, page and test follows these. A change to any rule, or a new
+rule, threshold or assumption, needs H's approval first and is added here before any code uses it.
+
+Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
+"Loan Risk Monitor: build plan" (both Claude Docs in H's account).
+
+## Scope rules
+
+| # | Rule | Approved choice | Alternative not taken |
+| --- | --- | --- | --- |
+| R1 | Programme | 7(a) only in v1 | Add 504 as its own tab later |
+| R2 | Cohorts | Approval FY2000 to latest, so the 2008 crisis cohorts are in | FY2010 onward |
+| R3 | Base population | Disbursed loans only: drop CANCLD and COMMIT | Keep them |
+| R4 | Status groups | CHGOFF = loss; PIF (written "P I F" in 7(a)) = repaid; EXEMPT = still open, outcome unknown | |
+| R5 | Headline rate | Cumulative charge-off rate = charged-off loans ÷ all disbursed loans in the cohort, to date | Resolved-only rate CHGOFF ÷ (CHGOFF + PIF) |
+| R6 | Loss rate | Sum of gross charge-off ÷ sum of gross approval, per cohort | SBA guaranteed amount as the base |
+| R7 | Vintage curves | Cumulative charge-off rate by time since approval (charge-off date minus approval date), one line per cohort, cut at the as-of date | |
+| R8 | Young cohorts | Shown greyed, labelled "still maturing", with their open share | Hide cohorts under 3 years old |
+| R9 | Minimum size | No rate shown for any group under 30 disbursed loans | 10 or 100 |
+| R10 | Lender table | Named lenders with at least 100 disbursed loans in the window, worded as outcomes, not ratings | Show no lender names |
+| R11 | Geography | Borrower state; states only, no county or ZIP | Project state |
+| R12 | Industry | NAICS 2-digit sector | 3-digit |
+| R13 | Loan size bands | Up to $50k, $50–150k, $150–350k, $350k–1M, over $1M | |
+| R14 | Privacy | Drop borrower name, street, city, ZIP and SBA location ID at ingest; raw files never committed; only totals published | |
+| R15 | Money | Nominal dollars, no inflation adjustment | Adjust to 2026 dollars |
+
+## Build rules
+
+| # | Rule | Approved choice | Alternative not taken |
+| --- | --- | --- | --- |
+| N1 | Repo visibility | Private while building; H makes it public at launch (M9) | Public from the start |
+| N2 | Download schedule | Weekly check, Mondays 02:00 UTC (9 AM Saigon); download only when the as-of date changes | Fixed quarterly dates |
+| N3 | Job output | Branch data/asof-YYMMDD plus a pull request for H to merge (needs the repo setting that lets Actions open pull requests) | Branch only, Claude opens the pull request |
+| N4 | Raw files | Stay on the runner: no commit, no artifact, no cache | Cache raw files between runs |
+| N5 | Files used | Only FOIA_7a_FY2000_FY2009, FOIA_7a_FY2010_FY2019, FOIA_7a_FY2020_Present and the data dictionary; all must share one as-of date or the job stops | Also download FY1991–99 |
+| N6 | Cohort year | SBA's approval fiscal year field (October to September) | Calendar year of the approval date |
+| N7 | Exact duplicate rows | Drop, count on Methodology | Keep all rows |
+| N8 | Vintage time step | Quarters since approval | Whole years |
+| N9 | Where a curve stops | A point is drawn only when every loan in the cohort has been on the books that long | Draw to the as-of date and mark partial points |
+| N10 | Charge-offs with no date, or dated before approval | Counted in headline rates, left out of curves, counted on Methodology | Dropped everywhere |
+| N11 | "Still maturing" (R8) | Cohort less than 5 full years past its fiscal year end | Open share above 20% |
+| N12 | Term bands | Up to 5 years (≤60 months), 5–10 (61–120), 10–20 (121–240), over 20 (>240) | SBA's common terms as their own groups |
+| N13 | Business age | SBA's own categories; blanks as "Not recorded"; note that older years are mostly blank | Hide this driver for sparse cohorts |
+| N14 | Express against standard | Grouping chosen from the real sub-programme values at the field check (M2) and approved by H before M3 | Fix it from the guides now |
+| N15 | Industry sectors | Census sector joins (31–33, 44–45, 48–49); blank NAICS as "Not recorded" | Each 2-digit code separate |
+| N16 | States | 50 states and DC on the map; territories in a table; blank or invalid codes left out and counted | Drop territories |
+| N17 | Lender identity | FDIC/NCUA number where present, else a cleaned lender name; shown under its latest name | Name only |
+| N18 | Lender comparison | Expected rate = national rate for the lender's own mix of cohorts; show actual, expected and gap | Plain national rate over all cohorts |
+| N19 | Loan size band edges | The upper edge belongs to the lower band (exactly $50,000 is "Up to $50k") | Lower edge belongs to the lower band |
+| N20 | Pandemic cohorts | FY2020 and FY2021 marked on every chart with a note | Leave them out of comparisons |
+| N21 | Crisis highlight | FY2006 to FY2008 drawn in a stronger colour on Vintage curves | No highlight |
+| N22 | Independent recount | validate.py recounts loans, charge-offs and dollars for FY2005, FY2015 and the latest cohort from the raw CSV with plain Python (no pandas); must match exactly or the job fails | H spot-checks one cohort by hand |
+| N23 | Speed and size | Each page's data under 250 KB; PageSpeed mobile performance and accessibility at least 90 | 400 KB and at least 85 |
+| N24 | Map and stack | us-atlas state boundaries (Census data, ISC licence); same pinned versions as UK Crime Atlas (Next 16.4.5, React 19.3.1, Recharts 3.10.1, pandas 3.1.1, Node 24, Python 3.14) | Census boundary file through mapshaper; latest versions |
