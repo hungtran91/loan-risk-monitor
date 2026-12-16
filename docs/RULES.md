@@ -32,7 +32,7 @@ Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
 | # | Rule | Approved choice | Alternative not taken |
 | --- | --- | --- | --- |
 | N1 | Repo visibility | Private while building; H makes it public at launch (M9) | Public from the start |
-| N2 | Download schedule | Weekly check, Mondays 02:00 UTC (9 AM Saigon); download only when the as-of date changes | Fixed quarterly dates |
+| N2 | Download schedule | Weekly check, Mondays 02:00 UTC (9 AM Saigon); download only when the as-of date changes. Also a test run on any pull request that changes the job's own code, which never commits or opens a pull request (added and approved by H, 16 Dec 2026) | Fixed quarterly dates |
 | N3 | Job output | Branch data/asof-YYMMDD plus a pull request for H to merge (needs the repo setting that lets Actions open pull requests) | Branch only, Claude opens the pull request |
 | N4 | Raw files | Stay on the runner: no commit, no artifact, no cache | Cache raw files between runs |
 | N5 | Files used | Only FOIA_7a_FY2000_FY2009, FOIA_7a_FY2010_FY2019, FOIA_7a_FY2020_Present and the data dictionary; all must share one as-of date or the job stops | Also download FY1991–99 |
