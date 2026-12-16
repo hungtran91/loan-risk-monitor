@@ -66,6 +66,33 @@ def rates(obj, path=""):
             yield from rates(v, f"{path}[{i}]")
 
 
+NUMBERISH = re.compile(r"^[\d.,:%$+\-– ]*$")
+
+
+def code_labels(o: dict) -> set[str]:
+    """Texts the pipeline writes itself, never taken from a borrower field."""
+    labels = set(ingest.MAP_STATES) | set(ingest.TERRITORIES) | set(ingest.AGE_ORDER)
+    labels |= {label for _, label in ingest.SIZE_BANDS} | {ingest.SIZE_TOP}
+    labels |= {label for _, label in ingest.TERM_BANDS} | {ingest.TERM_TOP}
+    labels |= {f"{k} {v}" for k, v in ingest.SECTORS.items()}
+    labels |= {"Express", "Standard", "Fixed", "Variable", "Not recorded", "(blank)", "fdic", "ncua", "name"}
+    labels |= set(ingest.STATUS_DROP.values()) | set(ingest.STATUS_GROUP.values())
+    for name in o:
+        for t in strings(o[name]):
+            if NUMBERISH.match(t) or re.fullmatch(r"[A-Z]{2}", t):
+                labels.add(t)
+    labels |= _keys(o)
+    return labels
+
+
+def _keys(obj) -> set[str]:
+    if isinstance(obj, dict):
+        return set(map(str, obj)) | set().union(*(_keys(v) for v in obj.values()))
+    if isinstance(obj, list):
+        return set().union(*(_keys(v) for v in obj)) if obj else set()
+    return set()
+
+
 def open_text(path: Path):
     raw = path.read_bytes()
     for enc in ("utf-8", "cp1252"):
@@ -203,20 +230,22 @@ def check(raw: Path | None, out: Path) -> list[tuple[str, bool, str]]:
                 same,
                 f"{r['loans']:,} loans, {r['chargeoffs']:,} charge-offs, ${r['approved']:,.2f} approved, ${r['chargeoff_dollars']:,.2f} charged off",
             )
-        # 6b. No output text equals a borrower name. The names themselves are never printed,
-        # only which file a match was in.
-        where = {name: {t.strip() for t in strings(o[name])} for name in o}
-        report_path = out.parent / "docs" / "data-check.md"
-        if report_path.exists():
-            text = report_path.read_text(encoding="utf-8")
-            where["data-check.md"] = {cell.strip() for line in text.splitlines() for cell in line.split("|")}
-        hits = {name: len(t & names) for name, t in where.items() if t & names}
+        # 6b. No output text equals a borrower name. Labels the code writes itself (state codes,
+        # group names, field names) and numbers are not borrower data, so they are set aside;
+        # every other text in the data files, such as lender names, is compared with every
+        # borrower name. The report is built from the same values. Names are never printed.
+        labels = code_labels(o)
+        texts = {name: {t.strip() for t in strings(o[name])} for name in o}
+        hits = {name: len((t - labels) & names) for name, t in texts.items() if (t - labels) & names}
+        label_hits = len(set().union(*texts.values()) & labels & names)
+        checked = len(set().union(*texts.values()) - labels)
         ok(
             "No output text equals a borrower name",
             not hits,
             ("matches in " + ", ".join(f"{k} ({v})" for k, v in hits.items()) + "; values not shown")
             if hits
-            else f"{len(names):,} names checked",
+            else f"{checked:,} texts checked against {len(names):,} names"
+            + (f"; {label_hits} of the code's own labels (such as a state code) are also used as a borrower name" if label_hits else ""),
         )
     return res
 

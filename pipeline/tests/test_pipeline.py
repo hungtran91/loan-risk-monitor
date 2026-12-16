@@ -225,3 +225,15 @@ def test_validate_catches_a_leaked_name(built, raw):
     (out / "drivers.json").write_text(json.dumps(drv), encoding="utf-8")
     res = dict((n, p) for n, p, _ in validate.check(raw, out))
     assert not res["No output text equals a borrower name"]
+
+
+def test_a_borrower_named_like_a_state_code_is_not_a_leak(raw, tmp_path):
+    f = raw / "FOIA_7a_FY2020_Present_asof_260930.csv"
+    df = pd.read_csv(f, dtype=str, keep_default_na=False)
+    df.loc[0, "BorrName"] = "TX"
+    df.to_csv(f, index=False)
+    out = tmp_path / "d2"
+    ingest.run(raw, out, tmp_path / "d2.md")
+    res = {n: (p, d) for n, p, d in validate.check(raw, out)}
+    passed, detail = res["No output text equals a borrower name"]
+    assert passed and "state code" in detail
