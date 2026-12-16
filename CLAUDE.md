@@ -7,14 +7,14 @@ business age and lender. Static Next.js site; Python/pandas pipeline; free Verce
 Second flagship after UK Crime Atlas (hungtran91/uk-crime-atlas), whose conventions this repo copies.
 
 ## Current status (updated 2026-12-16)
-- M0 (repo and skeleton): pull request #1, checks green, waiting for H's merge.
-- M1 (download job): branch claude/m1-download, stacked on M0. H approved starting it on 16 Dec.
-  Its first run on GitHub tests whether GitHub's servers can reach data.sba.gov.
-- No data yet. M2 (field check) starts only on H's yes.
+- M0 (repo and skeleton) and M1 (download job) merged into main on 16 Dec.
+- M2 (field check): branch claude/m2-field-check. H approved starting it on 16 Dec. Waits for H's
+  review of docs/field-check.md and any rule change it calls for.
+- No data yet. M3 (data step) starts only on H's yes.
 
 ## Rules
-- docs/RULES.md holds every approved rule (R1 to R15 from the scope, N1 to N24 from the build
-  plan). Follow it exactly. Any new rule, threshold or assumption, or a change to one, needs H's
+- docs/RULES.md holds every approved rule (R1 to R15 from the scope, N1 to N26 from the build
+  plan and the field check). Follow it exactly. Any new rule, threshold or assumption, or a change to one, needs H's
   approval before code uses it; add it to docs/RULES.md in the same change.
 - docs/PLAN.md holds the milestones and their acceptance checks.
 
@@ -52,9 +52,11 @@ Vitest; Python 3.14 + pandas 3.1.1 pipeline, pytest; Node 24; Vercel Hobby.
 - `python -m pip install -r requirements-dev.txt`, `python -m pytest`
 - `python pipeline/guard.py` (raw-file guard)
 - `python pipeline/fetch.py --out data/raw [--force]` (download; data/raw is git-ignored, never commit it)
+- `python pipeline/field_check.py --raw data/raw --out docs/field-check.md` (field check report; never prints private columns)
 
 ## Maintenance
 - CI on every pull request: web (npm test, lint), python (pytest), raw-file guard.
-- sba-refresh: manual run, Mondays 02:00 UTC, and on pull requests that change the download code.
+- sba-refresh: manual run, Mondays 02:00 UTC, and on pull requests that change the job's code (N2).
+  On manual or weekly runs with new files it pushes data/asof-YYMMDD and opens a pull request (N3).
   Raw files stay on the runner: never add a cache, artifact upload or commit step for them (N4).
 - Dependabot weekly on Mondays (npm, pip, github-actions); next and eslint-config-next move together.

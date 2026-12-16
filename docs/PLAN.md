@@ -29,11 +29,12 @@ Acceptance:
 - [ ] if GitHub's runners are blocked too: stop, and H chooses the fallback
 
 ## M2: Field check (gate)
-- pipeline/profile.py writes docs/field-check.md: rows and columns per file, differences between
+- pipeline/field_check.py writes docs/field-check.md: rows and columns per file, differences between
   files, type, blank share, min and max, every value of the code columns, dictionary against files,
   the scope's 42 fields and status codes marked confirmed or different
 - never prints values from name, street, city, ZIP or SBA location ID; blank share only
-- the job opens a pull request with the report (N3)
+- the job opens a pull request with the report (N3) on manual or weekly runs; on pull requests
+  that change the job's code it writes the report to the run log only
 Acceptance:
 - [ ] report covers all 3 files
 - [ ] Express grouping (N14) proposed from the real values
