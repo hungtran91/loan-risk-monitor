@@ -6,6 +6,12 @@ import { STATUS_LABEL, fyRange, statusMix, type Status } from "@/lib/overview";
 const ORDER: Status[] = ["chargedoff", "repaid", "open"];
 const TICKS = [0, 0.25, 0.5, 0.75, 1];
 
+/** On a phone only every tenth year and the latest are labelled, so the labels don't run together. */
+function yearClass(fy: number, last: number) {
+  if (fy === last) return "y-last";
+  return fy % 10 === 0 ? "y-10" : "y-5";
+}
+
 /**
  * Status mix by cohort as 100% columns, drawn in HTML so it renders on the server and reflows on a phone.
  * Still-maturing cohorts (R8, N11) are drawn lighter under a label; pandemic cohorts (N20) are marked.
@@ -55,7 +61,7 @@ export default function StatusMixChart({ cohorts }: { cohorts: Cohort[] }) {
           </div>
         ))}
         {mix.map((m) => (
-          <div key={m.fy} className="mix-year" style={{ gridColumn: col(m.fy) }} aria-hidden="true">
+          <div key={m.fy} className={`mix-year ${yearClass(m.fy, mix[mix.length - 1].fy)}`} style={{ gridColumn: col(m.fy) }} aria-hidden="true">
             {m.fy % 5 === 0 || m.fy === mix[mix.length - 1].fy ? m.fy : ""}
           </div>
         ))}
@@ -67,6 +73,9 @@ export default function StatusMixChart({ cohorts }: { cohorts: Cohort[] }) {
             {STATUS_LABEL[s]}
           </span>
         ))}
+        {pandemic.length > 0 && (
+          <span className="legend-item subtle phone-only">Pandemic: {fyRange(pandemic)}</span>
+        )}
         {maturing.length > 0 && (
           <span className="legend-item subtle">
             Lighter: {fyRange(maturing)}, less than 5 full years old, so most outcomes aren&apos;t known yet

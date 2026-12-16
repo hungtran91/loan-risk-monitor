@@ -232,3 +232,12 @@ main { flex: 1; }
 .rules + .rules { margin-top: var(--s-5); }
 .rules td:last-child { color: var(--text); }
 .method .table th[scope="row"] { color: var(--text-2); }
+
+.phone-only { display: none; }
+@media (max-width: 640px) {
+  /* Columns are too narrow for the band labels and for a label every five years. */
+  .mix-grid { grid-template-rows: 0 260px 20px; }
+  .mix-band { visibility: hidden; }
+  .mix-year.y-5 { visibility: hidden; }
+  .phone-only { display: inline-flex; }
+}
