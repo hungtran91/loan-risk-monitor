@@ -173,7 +173,7 @@ try {
 
   // Vintage curves: a year can be picked without a mouse.
   await page.goto(BASE + "/vintage", { waitUntil: "networkidle" });
-  const toPicker = await tabUntil((x) => x.tag === "select" || x.tag === "button" || x.tag === "path", 40);
+  const toPicker = await tabUntil((x) => x.tag === "select", 40);
   let picked = false;
   let detail = toPicker ? `${toPicker.f.tag}:${toPicker.f.text}` : "no control reached";
   if (toPicker) {

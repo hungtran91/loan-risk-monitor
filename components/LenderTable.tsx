@@ -80,7 +80,7 @@ export default function LenderTable({ rows }: { rows: LenderRow[] }) {
           : `${formatCount(list.length)} of ${formatCount(rows.length)} lenders`}
         {list.length > visible.length && `, showing the first ${formatCount(visible.length)}`}
       </p>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Lender table">
         <table className="table">
           <thead>
             <tr>
