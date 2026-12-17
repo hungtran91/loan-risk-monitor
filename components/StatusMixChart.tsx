@@ -9,7 +9,9 @@ const TICKS = [0, 0.25, 0.5, 0.75, 1];
 /** On a phone only every tenth year and the latest are labelled, so the labels don't run together. */
 function yearClass(fy: number, last: number) {
   if (fy === last) return "y-last";
-  return fy % 10 === 0 ? "y-10" : "y-5";
+  // A label one or two columns before the latest year runs into it on a medium screen.
+  const near = last - fy <= 2 ? " y-near" : "";
+  return (fy % 10 === 0 ? "y-10" : "y-5") + near;
 }
 
 /**

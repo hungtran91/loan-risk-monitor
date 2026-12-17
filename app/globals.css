@@ -238,6 +238,12 @@ main { flex: 1; }
 .method .table th[scope="row"] { color: var(--text-2); }
 
 .phone-only { display: none; }
+/* Medium screens: the pandemic band is only two columns wide, so its label moves to the legend. */
+@media (max-width: 900px) {
+  .mix-band.pandemic { visibility: hidden; }
+  .mix-year.y-near { visibility: hidden; }
+  .phone-only { display: inline-flex; }
+}
 @media (max-width: 640px) {
   /* Columns are too narrow for the band labels and for a label every five years. */
   .mix-grid { grid-template-rows: 0 260px 20px; }
