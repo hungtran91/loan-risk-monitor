@@ -2,7 +2,7 @@
 
 Approved by H on 16 December 2026: R1 to R15 in the scope, N1 to N24 in the build plan, all as
 recommended. After the field check (M2), H approved the same day the changes to N13 and N14 and the
-new rules N25 and N26. After the data check (M3), H approved the same day the new rules N27 to N32. After the site shell (M4), H approved the new rules N33 to N37. After the Vintage curves page (M5), H approved the new rules N38 to N41. Every pipeline step, page and test follows these. A change to any rule, or a new
+new rules N25 and N26. After the data check (M3), H approved the same day the new rules N27 to N32. After the site shell (M4), H approved the new rules N33 to N37. After the Vintage curves page (M5), H approved the new rules N38 to N41. After the State map (M6), H approved the new rules N42 to N45. Every pipeline step, page and test follows these. A change to any rule, or a new
 rule, threshold or assumption, needs H's approval first and is added here before any code uses it.
 
 Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
@@ -73,3 +73,7 @@ Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
 | N39 | Vintage line styles | Solid red for FY2006 to FY2008, amber dashes for the pandemic years, grey dots for years less than 5 full years old, thin blue for all other years; year labels beside the red lines on wide screens only (approved by H after M5, 17 Dec 2026) | One colour shaded by year |
 | N40 | Vintage milestone table | Each year's charge-off rate after 1, 3, 5 and 10 years, its latest point and its rate to date, newest first, with a dash where the year's loans have not all been on the books that long (approved by H after M5, 17 Dec 2026) | Chart only, no table |
 | N41 | Picking a year on the vintage chart | Pointing at a line, tapping it, or choosing it from a Highlight a year menu brings that year forward and shows its figures (approved by H after M5, 17 Dec 2026) | A chart that does not respond |
+| N42 | State map colours | 7 fixed bands of the FY2000 to FY2021 charge-off rate, 2.5 points wide, from under 10% to 22.5% and over, so a band means the same after each data refresh (approved by H after M6, 17 Dec 2026) | Bands that each hold the same number of states |
+| N43 | Reading a state on the map | Pointing at a state, tapping it or moving to it with the Tab key shows its rate, loans and gap to the US rate; the full state table covers small states that are hard to tap (approved by H after M6, 17 Dec 2026) | A map that does not respond |
+| N44 | State table | All 50 states and DC, highest FY2000 to FY2021 rate first, with those years' loans and rate, the gap to the US rate in points, and the loans and rate for all years (approved by H after M6, 17 Dec 2026) | A to Z order with FY2000 to FY2021 figures only |
+| N45 | State page notes | A line under the map says a state's rate reflects the kinds of loans made there as well as its economy; territories get their own table, off the map; a note says the loans coded to Palau, Micronesia, the Marshall Islands or armed forces mail are left out (approved by H after M6, 17 Dec 2026) | No line about the kinds of loans |
