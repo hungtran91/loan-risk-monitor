@@ -268,3 +268,19 @@ main { flex: 1; }
 .vint-legend svg { flex: none; }
 .vint-legend .vint-line { opacity: 1; }
 .tag-crisis { color: var(--neg); border-color: var(--neg-soft); background: var(--neg-soft); }
+
+/* State map (M6) */
+.smap { display: flex; flex-direction: column; gap: var(--s-3); }
+.smap-readout { margin: 0; min-height: 2.6em; font-size: var(--fs-sm); color: var(--text-2); }
+.smap-readout strong { color: var(--text); font-weight: 600; }
+.smap-svg { width: 100%; height: auto; display: block; }
+.smap-state { stroke: var(--surface); stroke-width: 0.75; cursor: pointer; outline: none; }
+.smap-state:focus-visible, .smap-state.is-active { opacity: 0.85; }
+.smap-outline { fill: none; stroke: var(--text); stroke-width: 2; pointer-events: none; }
+.seq-fill-1 { fill: var(--seq-1); background: var(--seq-1); } .seq-fill-2 { fill: var(--seq-2); background: var(--seq-2); }
+.seq-fill-3 { fill: var(--seq-3); background: var(--seq-3); } .seq-fill-4 { fill: var(--seq-4); background: var(--seq-4); }
+.seq-fill-5 { fill: var(--seq-5); background: var(--seq-5); } .seq-fill-6 { fill: var(--seq-6); background: var(--seq-6); }
+.seq-fill-7 { fill: var(--seq-7); background: var(--seq-7); }
+.smap-legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: 0; padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--text-2); }
+.smap-legend li { display: flex; align-items: center; gap: 6px; }
+.smap-swatch { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
