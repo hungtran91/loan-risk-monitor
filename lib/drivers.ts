@@ -10,7 +10,7 @@ export interface DriverSection {
   order: "data" | "rate";
 }
 
-// Proposed N48: the order of the charts on the page.
+// Proposed N46: the charts, their order and the order of groups within each.
 export const SECTIONS: DriverSection[] = [
   { key: "size", title: "Loan size", order: "data" },
   { key: "term", title: "Loan term", order: "data" },
