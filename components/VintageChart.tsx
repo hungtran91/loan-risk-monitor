@@ -132,9 +132,8 @@ export default function VintageChart({ curves, labels }: { curves: Curve[]; labe
               d={curvePath(c.points, x, y)}
               onMouseEnter={() => setHover(c.fy)}
               onClick={() => setPicked(c.fy === picked ? null : c.fy)}
-            >
-              <title>FY{c.fy}</title>
-            </path>
+              aria-label={`FY${c.fy}`}
+            />
           ))}
         </svg>
       </div>
