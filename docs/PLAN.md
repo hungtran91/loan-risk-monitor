@@ -29,21 +29,24 @@ Acceptance:
 - [ ] if GitHub's runners are blocked too: stop, and H chooses the fallback
 
 ## M2: Field check (gate)
-- pipeline/profile.py writes docs/field-check.md: rows and columns per file, differences between
+- pipeline/field_check.py writes docs/field-check.md: rows and columns per file, differences between
   files, type, blank share, min and max, every value of the code columns, dictionary against files,
   the scope's 42 fields and status codes marked confirmed or different
 - never prints values from name, street, city, ZIP or SBA location ID; blank share only
-- the job opens a pull request with the report (N3)
+- the job opens a pull request with the report (N3) on manual or weekly runs; on pull requests
+  that change the job's code it writes the report to the run log only
 Acceptance:
-- [ ] report covers all 3 files
-- [ ] Express grouping (N14) proposed from the real values
-- [ ] H approves the report and any rule change before M3
+- [x] report covers all 3 files
+- [x] Express grouping (N14) proposed from the real values
+- [x] H approves the report and any rule change before M3 (16 Dec: N13, N14 changed; N25, N26 added)
 
 ## M3: Pipeline
 - pipeline/schema.py column map; pipeline/ingest.py applies R1 to R15 and N5 to N22
 - pipeline/validate.py: row reconciliation by drop reason, rates in 0 to 1, curves never fall,
   independent recount (N22), privacy scan, data budget (N23)
 - pytest: one test per rule on a made-up sample file
+- outputs: data/overview.json, vintage.json, states.json, drivers.json, lenders.json, meta.json,
+  and docs/data-check.md for H's review
 Acceptance:
 - [ ] the job writes data/*.json and meta.json and opens a pull request
 - [ ] every validate check passes
@@ -51,9 +54,9 @@ Acceptance:
 
 ## M4: Site shell, Overview and Methodology
 Acceptance:
-- [ ] Overview: loans, dollars approved, charge-off rate, loss rate, status mix by cohort
-- [ ] Methodology lists every rule, the as-of date and dropped rows by reason
-- [ ] every page shows the as-of date; too-small groups never show zero
+- [x] Overview: loans, dollars approved, charge-off rate, loss rate, status mix by cohort
+- [x] Methodology lists every rule, the as-of date and dropped rows by reason
+- [x] every page shows the as-of date; too-small groups never show zero
 
 ## M5: Vintage curves
 Acceptance:
@@ -73,7 +76,7 @@ Acceptance:
 Acceptance:
 - [ ] layout at 1440, 1100, 1024, 768 and 390 px in both themes
 - [ ] keyboard use of tabs and filters
-- [ ] PageSpeed mobile performance and accessibility at least 90 on the preview (N23)
+- [ ] PageSpeed mobile performance and accessibility at least 90 (N23): Lighthouse mobile on GitHub's server for M8, the live site again at launch (N50)
 - [ ] README with screenshots
 
 ## M9: Launch (only on H's yes)

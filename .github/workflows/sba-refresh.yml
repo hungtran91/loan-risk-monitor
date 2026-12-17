@@ -1,8 +1,9 @@
-# Download job for the SBA 7(a) files (milestone M1).
-# Later milestones add the field check, the data step and a pull request (N3).
+# Download job for the SBA 7(a) files (M1), field check report (M2) and the data step (M3).
 #
 # Rule N4: raw files hold borrower names and addresses. They stay on this runner:
 # no cache, no artifact upload, no commit. The runner is wiped when the job ends.
+# Rule N3: on a manual or weekly run with new files, the job commits the report (never
+# raw files) and the page data to a branch data/asof-YYMMDD and opens a pull request for H.
 name: sba-refresh
 
 on:
@@ -14,11 +15,17 @@ on:
         default: false
   schedule:
     - cron: "0 2 * * 1" # N2: Mondays 02:00 UTC = 9 AM in Saigon
-  # Test run whenever the download code itself changes in a pull request.
+  # N2 (approved by H, 16 Dec 2026): test run whenever the job's own code changes in a
+  # pull request. It downloads and checks, but never commits or opens a pull request.
   pull_request:
     paths:
       - .github/workflows/sba-refresh.yml
       - pipeline/fetch.py
+      - pipeline/field_check.py
+      - pipeline/schema.py
+      - pipeline/ingest.py
+      - pipeline/validate.py
+      - requirements.txt
 
 permissions:
   contents: read
@@ -28,9 +35,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  fetch:
+  refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    permissions:
+      contents: write # push the data/asof-YYMMDD branch (N3)
+      pull-requests: write # open its pull request (N3)
     steps:
       - uses: actions/checkout@v7
         with:
@@ -38,6 +48,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install -r requirements.txt
+
       - name: Download the SBA 7(a) files and the dictionary
         id: fetch
         env:
@@ -48,7 +62,57 @@ jobs:
           else
             python pipeline/fetch.py --out data/raw
           fi
+
+      - name: Field check report (M2)
+        if: steps.fetch.outputs.new_data == 'true'
+        run: |
+          python pipeline/field_check.py --raw data/raw --out docs/field-check.md
+          echo "----- BEGIN docs/field-check.md -----"
+          cat docs/field-check.md
+          echo "----- END docs/field-check.md -----"
+          cat docs/field-check.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Page data and checks (M3)
+        if: steps.fetch.outputs.new_data == 'true'
+        run: |
+          python pipeline/ingest.py --raw data/raw --out data --report docs/data-check.md
+          status=0
+          python pipeline/validate.py --raw data/raw --out data --report docs/data-check.md || status=$?
+          echo "----- BEGIN docs/data-check.md -----"
+          cat docs/data-check.md
+          echo "----- END docs/data-check.md -----"
+          for f in data/*.json; do
+            echo "----- BEGIN $f -----"
+            cat "$f"
+            echo "----- END $f -----"
+          done
+          cat docs/data-check.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
       - name: Raw files are not tracked by git (rule N4)
         run: |
           git status --porcelain --ignored -- data/raw | head -5
           python pipeline/guard.py
+
+      - name: Open a pull request with the report (N3)
+        if: steps.fetch.outputs.new_data == 'true' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASOF: ${{ steps.fetch.outputs.asof }}
+        run: |
+          branch="data/asof-${ASOF}"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads "$remote" "$branch" > /dev/null; then
+            echo "Branch $branch already exists; not opening another pull request."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add docs/field-check.md docs/data-check.md data/*.json
+          python pipeline/guard.py
+          git commit -m "SBA data as of ${ASOF}: field check, page data and checks"
+          git push "$remote" "HEAD:refs/heads/${branch}"
+          gh pr create --base main --head "$branch" \
+            --title "SBA data as of ${ASOF}" \
+            --body "The weekly job found SBA files as of ${ASOF}. This updates the field check (docs/field-check.md), the page data (data/*.json) and the data check with every validate result (docs/data-check.md). Raw files are not included (rule N4)."
