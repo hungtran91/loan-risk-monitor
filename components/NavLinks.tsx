@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// One tab per built page. Vintage, States, Risk drivers and Lenders join as their milestones land (M5 to M7).
+// One tab per built page (N35). States, Risk drivers and Lenders join as their milestones land (M6 and M7).
 const LINKS = [
   { href: "/", label: "Overview" },
+  { href: "/vintage", label: "Vintage curves" },
   { href: "/methodology", label: "Methodology" },
 ];
 

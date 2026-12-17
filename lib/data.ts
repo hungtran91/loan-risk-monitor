@@ -1,6 +1,7 @@
 // Typed access to the page data the pipeline writes (data/*.json). Totals only, never borrower rows (R14).
 import metaJson from "@/data/meta.json";
 import overviewJson from "@/data/overview.json";
+import vintageJson from "@/data/vintage.json";
 
 export interface Meta {
   asof: string;
@@ -51,5 +52,20 @@ export interface Overview {
   cohorts: Cohort[];
 }
 
+export interface VintageCohort {
+  fy: number;
+  loans: number;
+  /** Whole quarters every loan in the cohort has been on the books (N9). */
+  quarters_complete: number;
+  /** Cumulative charge-off rate after 1, 2, 3 … quarters (R7, N8, N30); empty when no quarter is complete. */
+  points: number[];
+}
+
+export interface Vintage {
+  quarter_months: number;
+  cohorts: VintageCohort[];
+}
+
 export const meta = metaJson as Meta;
 export const overview = overviewJson as Overview;
+export const vintage = vintageJson as Vintage;

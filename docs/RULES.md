@@ -2,7 +2,7 @@
 
 Approved by H on 16 December 2026: R1 to R15 in the scope, N1 to N24 in the build plan, all as
 recommended. After the field check (M2), H approved the same day the changes to N13 and N14 and the
-new rules N25 and N26. After the data check (M3), H approved the same day the new rules N27 to N32. After the site shell (M4), H approved the new rules N33 to N37. Every pipeline step, page and test follows these. A change to any rule, or a new
+new rules N25 and N26. After the data check (M3), H approved the same day the new rules N27 to N32. After the site shell (M4), H approved the new rules N33 to N37. After the Vintage curves page (M5), H approved the new rules N38 to N41. Every pipeline step, page and test follows these. A change to any rule, or a new
 rule, threshold or assumption, needs H's approval first and is added here before any code uses it.
 
 Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
@@ -69,3 +69,7 @@ Sources: the scope doc "Loan Risk Monitor: scope and data check" and the doc
 | N35 | Navigation tabs | Only pages that are built get a tab; tabs are added milestone by milestone (approved by H after M4, 16 Dec 2026) | All six tabs now, unbuilt ones marked coming soon |
 | N36 | Look | Same design as UK Crime Atlas, dark by default with a light switch (approved by H after M4, 16 Dec 2026) | Light by default |
 | N37 | Page review before launch | The Preview screenshots job builds the site on GitHub and prints desktop and phone screenshots, dark and light, into the private job log; it is the review path and a build check until Vercel is connected at launch (approved by H after M4, 16 Dec 2026) | Wait for Vercel previews at launch |
+| N38 | Vintage chart time axis | Labelled in years since approval with a tick every 5 years; the lines keep one point per quarter (N30) (approved by H after M5, 17 Dec 2026) | Label quarters |
+| N39 | Vintage line styles | Solid red for FY2006 to FY2008, amber dashes for the pandemic years, grey dots for years less than 5 full years old, thin blue for all other years; year labels beside the red lines on wide screens only (approved by H after M5, 17 Dec 2026) | One colour shaded by year |
+| N40 | Vintage milestone table | Each year's charge-off rate after 1, 3, 5 and 10 years, its latest point and its rate to date, newest first, with a dash where the year's loans have not all been on the books that long (approved by H after M5, 17 Dec 2026) | Chart only, no table |
+| N41 | Picking a year on the vintage chart | Pointing at a line, tapping it, or choosing it from a Highlight a year menu brings that year forward and shows its figures (approved by H after M5, 17 Dec 2026) | A chart that does not respond |
