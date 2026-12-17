@@ -1,5 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { NO_VALUE, formatCount, formatRate, formatUsd } from "./format";
+import { NO_VALUE, formatCount, formatDate, formatGroupRate, formatRate, formatUsd } from "./format";
+
+describe("formatGroupRate", () => {
+  it("says too few loans instead of zero for a blanked group (R9)", () => {
+    expect(formatGroupRate(null)).toBe("too few loans");
+    expect(formatGroupRate(0)).toBe("0.0%");
+    expect(formatGroupRate(0.155656)).toBe("15.6%");
+  });
+});
+
+describe("formatDate", () => {
+  it("writes the as-of date in words without shifting the day", () => {
+    expect(formatDate("2026-09-30")).toBe("30 September 2026");
+    expect(formatDate("2027-01-01")).toBe("1 January 2027");
+  });
+  it("refuses anything that is not a date", () => {
+    expect(() => formatDate("260930")).toThrow(RangeError);
+    expect(() => formatDate("2026-13-01")).toThrow(RangeError);
+  });
+});
 
 describe("formatRate", () => {
   it("shows a share as a percentage", () => {
