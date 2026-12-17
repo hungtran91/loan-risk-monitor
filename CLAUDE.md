@@ -13,9 +13,10 @@ Second flagship after UK Crime Atlas (hungtran91/uk-crime-atlas), whose conventi
 - M4 (site shell, Overview and Methodology) merged on 16 Dec with the rules H approved after his review (N33 to N37). Screenshots come from the Preview screenshots job log (nothing goes online).
 - M5 (Vintage curves page) merged on 17 Dec with the rules H approved after his review (N38 to N41).
 - M6 (State map page) merged on 17 Dec with the rules H approved after his review (N42 to N45).
+- M7 (Risk drivers and Lenders pages) merged on 17 Dec with the rules H approved after his review (N46 to N49).
 
 ## Rules
-- docs/RULES.md holds every approved rule (R1 to R15 from the scope, N1 to N45 from the build
+- docs/RULES.md holds every approved rule (R1 to R15 from the scope, N1 to N49 from the build
   plan and the field check). Follow it exactly. Any new rule, threshold or assumption, or a change to one, needs H's
   approval before code uses it; add it to docs/RULES.md in the same change.
 - docs/PLAN.md holds the milestones and their acceptance checks.

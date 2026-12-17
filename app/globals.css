@@ -284,3 +284,40 @@ main { flex: 1; }
 .smap-legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: 0; padding: 0; list-style: none; font-size: var(--fs-xs); color: var(--text-2); }
 .smap-legend li { display: flex; align-items: center; gap: 6px; }
 .smap-swatch { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+
+/* ---------- Risk drivers (M7) ---------- */
+.dgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: var(--s-3); }
+@media (max-width: 520px) { .dgrid { grid-template-columns: 1fr; } }
+.dchart-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.dchart-row { display: grid; grid-template-columns: minmax(120px, 38%) 1fr auto; align-items: center; gap: var(--s-3); font-size: var(--fs-sm); }
+.dchart-label { display: flex; flex-direction: column; line-height: 1.25; }
+.dchart-code { color: var(--text-3); font-size: var(--fs-xs); }
+.dchart-n { color: var(--text-3); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.dchart-track { position: relative; height: 14px; background: var(--surface-2); border-radius: var(--r-sm); }
+.dchart-bar { position: absolute; inset: 0 auto 0 0; background: var(--cat-1); border-radius: var(--r-sm); }
+.dchart-bar.is-above { background: var(--neg); }
+.dchart-us { position: absolute; top: -3px; bottom: -3px; left: var(--us); width: 2px; margin-left: -1px; background: var(--text); }
+.dchart-val { display: flex; flex-direction: column; align-items: flex-end; min-width: 72px; font-variant-numeric: tabular-nums; }
+.dchart-val strong { font-weight: 500; }
+.dchart-gap { color: var(--text-3); font-size: var(--fs-xs); }
+.dchart-key { margin: var(--s-3) 0 0; font-size: var(--fs-xs); color: var(--text-2); display: flex; align-items: center; gap: 6px; }
+.dchart-key-us { display: inline-block; width: 2px; height: 12px; background: var(--text); }
+@media (max-width: 520px) {
+  .dchart-row { grid-template-columns: 1fr auto; }
+  .dchart-track { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ---------- Lenders (M7) ---------- */
+.ltable-controls { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: flex-end; margin-bottom: var(--s-2); }
+.ltable-field { display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-xs); color: var(--text-3); }
+.input { height: 28px; min-width: 220px; padding: 0 10px; font: 400 var(--fs-sm)/1 var(--font); color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm); }
+.input:hover, .input:focus { border-color: var(--border-strong); }
+.ltable-count { margin: 0 0 var(--s-2); font-size: var(--fs-xs); }
+.ltable-more { margin-top: var(--s-3); }
+.chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: var(--fs-xs); white-space: nowrap; background: var(--surface-2); color: var(--text-2); }
+.chip-above { background: var(--neg-soft); color: var(--neg); }
+.chip-below { background: var(--pos-soft); color: var(--pos); }
+.dgrid-wide { grid-column: 1 / -1; }
+/* Sectors read down the first column, then the second, so the order stays highest first. */
+.dgrid-wide .dchart-rows { display: block; columns: 2 420px; column-gap: var(--s-8); }
+.dgrid-wide .dchart-row { break-inside: avoid; margin-bottom: 6px; }
