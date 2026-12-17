@@ -1,6 +1,7 @@
 // Typed access to the page data the pipeline writes (data/*.json). Totals only, never borrower rows (R14).
 import metaJson from "@/data/meta.json";
 import overviewJson from "@/data/overview.json";
+import statesJson from "@/data/states.json";
 import vintageJson from "@/data/vintage.json";
 
 export interface Meta {
@@ -69,3 +70,20 @@ export interface Vintage {
 export const meta = metaJson as Meta;
 export const overview = overviewJson as Overview;
 export const vintage = vintageJson as Vintage;
+
+export interface StateGroup extends Totals {
+  /** Two-letter postal code of the borrower's state or territory (R11). */
+  group: string;
+  /** The same totals for mature cohorts only (N11), which the States page ranks by (N28). */
+  mature: Totals;
+}
+
+export interface States {
+  /** 50 states and DC (N16). */
+  states: StateGroup[];
+  territories: StateGroup[];
+  /** Loans whose state code is neither, by code (N16). */
+  left_out: Record<string, number>;
+}
+
+export const states = statesJson as States;

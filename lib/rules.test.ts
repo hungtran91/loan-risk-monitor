@@ -23,10 +23,10 @@ describe("parseRules", () => {
 // Acceptance for M4: Methodology lists every rule.
 describe("the real rules file", () => {
   const ids = loadRules().flatMap((s) => s.rules.map((r) => r.id));
-  it("has R1 to R15 and N1 to N41, each once", () => {
+  it("has R1 to R15 and N1 to N45, each once", () => {
     const expected = [
       ...Array.from({ length: 15 }, (_, i) => `R${i + 1}`),
-      ...Array.from({ length: 41 }, (_, i) => `N${i + 1}`),
+      ...Array.from({ length: 45 }, (_, i) => `N${i + 1}`),
     ];
     expect(ids).toEqual(expected);
   });
