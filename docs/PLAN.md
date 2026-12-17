@@ -76,7 +76,7 @@ Acceptance:
 Acceptance:
 - [ ] layout at 1440, 1100, 1024, 768 and 390 px in both themes
 - [ ] keyboard use of tabs and filters
-- [ ] PageSpeed mobile performance and accessibility at least 90 on the preview (N23)
+- [ ] PageSpeed mobile performance and accessibility at least 90 (N23): Lighthouse mobile on GitHub's server for M8, the live site again at launch (N50)
 - [ ] README with screenshots
 
 ## M9: Launch (only on H's yes)

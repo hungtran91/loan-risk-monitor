@@ -1,4 +1,6 @@
 // Typed access to the page data the pipeline writes (data/*.json). Totals only, never borrower rows (R14).
+import driversJson from "@/data/drivers.json";
+import lendersJson from "@/data/lenders.json";
 import metaJson from "@/data/meta.json";
 import overviewJson from "@/data/overview.json";
 import statesJson from "@/data/states.json";
@@ -87,3 +89,35 @@ export interface States {
 }
 
 export const states = statesJson as States;
+
+export interface DriverGroup extends Totals {
+  group: string;
+  mature: Totals;
+}
+
+export interface Drivers {
+  sector: DriverGroup[];
+  size: DriverGroup[];
+  term: DriverGroup[];
+  business_age: DriverGroup[];
+  express: DriverGroup[];
+  rate_type: DriverGroup[];
+  /** First fiscal year the rate type is shown for (N25). */
+  rate_type_from_fy: number;
+}
+
+export const drivers = driversJson as Drivers;
+
+/** One lender row, stored as a list to keep the file small (N23): see Lenders.columns. */
+export type LenderTuple = [string, string, string, number, number, number, number, number, number | null];
+
+export interface Lenders {
+  min_loans: number;
+  columns: string[];
+  rows: LenderTuple[];
+  keys_by_type: Record<string, number>;
+  loans_in_table: number;
+  names_shared: number;
+}
+
+export const lenders = lendersJson as unknown as Lenders;
