@@ -30,7 +30,7 @@ Second flagship after UK Crime Atlas (hungtran91/uk-crime-atlas), whose conventi
 - M2 (field check against the real SBA files) is a gate: if the real files differ from the scope,
   bring the rule changes to H before M3.
 - M3 numbers are reviewed by H before any page is built.
-- M9 (launch: repo public, Vercel deploy) happens only on H's yes.
+- M9 launched on 17 Dec: H made the repo public and deployed it on Vercel (https://loan-risk-monitor.vercel.app); live Lighthouse mobile scores 97 to 100 performance, 100 accessibility on all 6 pages (N50). To score the live site again, run the QA checks workflow by hand with live_url set.
 
 ## Privacy (R14, N4)
 - The SBA files hold borrower names and street addresses. They are dropped at ingest.

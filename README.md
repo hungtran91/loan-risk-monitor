@@ -4,7 +4,9 @@ How US small business loans backed by the SBA 7(a) programme have performed: whi
 lost the most, how fast losses built up after approval, and how charge-off rates differ by state,
 industry, loan size, term, business age and lender.
 
-**Status:** built and checked, not yet published. Figures are as of 30 September 2026, the SBA's
+**Live site:** https://loan-risk-monitor.vercel.app
+
+**Status:** live since 17 December 2026. Figures are as of 30 September 2026, the SBA's
 latest quarterly file. See [docs/PLAN.md](docs/PLAN.md) for the milestones and
 [docs/RULES.md](docs/RULES.md) for every rule the numbers follow.
 

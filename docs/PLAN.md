@@ -76,11 +76,11 @@ Acceptance:
 Acceptance:
 - [ ] layout at 1440, 1100, 1024, 768 and 390 px in both themes
 - [ ] keyboard use of tabs and filters
-- [ ] PageSpeed mobile performance and accessibility at least 90 (N23): Lighthouse mobile on GitHub's server for M8, the live site again at launch (N50)
+- [x] PageSpeed mobile performance and accessibility at least 90 (N23): Lighthouse mobile on GitHub's server for M8, the live site again at launch (N50); live on 17 Dec: performance 97 to 100, accessibility 100
 - [ ] README with screenshots
 
 ## M9: Launch (only on H's yes)
 Acceptance:
-- [ ] H says yes
-- [ ] H makes the repo public and connects it to Vercel
-- [ ] live URL works
+- [x] H says yes (17 Dec)
+- [x] H makes the repo public and connects it to Vercel (17 Dec)
+- [x] live URL works: https://loan-risk-monitor.vercel.app, all 6 pages checked 17 Dec
