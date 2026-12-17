@@ -8,6 +8,8 @@ const PAGES = [
   { path: "/", name: "overview" },
   { path: "/vintage", name: "vintage" },
   { path: "/states", name: "states" },
+  { path: "/drivers", name: "drivers" },
+  { path: "/lenders", name: "lenders" },
   { path: "/methodology", name: "methodology" },
 ];
 const WIDTHS = [1440, 390];

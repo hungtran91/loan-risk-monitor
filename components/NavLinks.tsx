@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-// One tab per built page (N35). Risk drivers and Lenders join when M7 lands.
+// One tab per built page (N35).
 const LINKS = [
   { href: "/", label: "Overview" },
   { href: "/vintage", label: "Vintage curves" },
   { href: "/states", label: "States" },
+  { href: "/drivers", label: "Risk drivers" },
+  { href: "/lenders", label: "Lenders" },
   { href: "/methodology", label: "Methodology" },
 ];
 
