@@ -68,7 +68,7 @@ export default function VintagePage() {
             </span>
           </div>
         </div>
-        <div className="card-b table-wrap">
+        <div className="card-b table-wrap" tabIndex={0} role="region" aria-labelledby="vint-table-t">
           <table className="table">
             <thead>
               <tr>

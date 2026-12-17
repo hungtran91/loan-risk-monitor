@@ -95,7 +95,7 @@ body { display: flex; flex-direction: column; min-height: 100vh; }
 
 /* Nav tabs (links; active state via aria-current) */
 .tabs { display: flex; gap: var(--s-1); align-self: stretch; }
-[data-theme] a.tab { display: flex; align-items: center; padding: 0 var(--s-3); color: var(--text-2); font-weight: 500; text-decoration: none; box-shadow: inset 0 -2px 0 transparent; }
+[data-theme] a.tab { display: flex; align-items: center; white-space: nowrap; padding: 0 var(--s-3); color: var(--text-2); font-weight: 500; text-decoration: none; box-shadow: inset 0 -2px 0 transparent; }
 [data-theme] a.tab:hover { color: var(--text); }
 [data-theme] a.tab[aria-current="page"] { color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
 
@@ -178,6 +178,7 @@ main { flex: 1; }
 @media (max-width: 1100px) { .span-7, .span-5 { grid-column: 1 / -1; } }
 
 .table-wrap { overflow-x: auto; }
+.table-wrap:focus-visible { outline-offset: -2px; }
 .table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 .table th, .table td { padding: 6px var(--s-3); border-bottom: 1px solid var(--border); text-align: left; }
 .table thead th { font-weight: 500; color: var(--text-3); font-size: var(--fs-xs); white-space: nowrap; }
@@ -198,8 +199,11 @@ main { flex: 1; }
 .prose .formula { font-family: var(--mono); font-size: var(--fs-sm); color: var(--text); padding: var(--s-2) var(--s-3); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm); }
 
 
+/* The as-of line in the app bar repeats the page header's date, so it goes first when space runs short. */
+@media (max-width: 1180px) { .app-bar .caption { display: none; } }
+
 /* Narrow screens: the app bar wraps its tabs onto a second row. */
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   .app-bar { flex-wrap: wrap; height: auto; padding: 0 var(--s-3); column-gap: var(--s-3); row-gap: 0; }
   .app-bar .brand { height: 44px; }
   .app-bar .caption { display: none; }
@@ -225,7 +229,7 @@ main { flex: 1; }
 .mix-legend { margin-top: var(--s-3); font-size: var(--fs-xs); color: var(--text-2); }
 
 /* Tables: cohort tags, maturing rows, totals */
-.tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: var(--fs-xs); color: var(--text-3); white-space: nowrap; }
+.tag { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); font-size: var(--fs-xs); color: var(--text-2); white-space: nowrap; }
 .table tr.is-maturing > td { color: var(--text-2); }
 .table tr.total > * { font-weight: 600; color: var(--text); border-top: 1px solid var(--border-strong); }
 .table caption { text-align: left; font-weight: 600; color: var(--text); padding: 0 0 var(--s-2); }
@@ -234,6 +238,12 @@ main { flex: 1; }
 .method .table th[scope="row"] { color: var(--text-2); }
 
 .phone-only { display: none; }
+/* Medium screens: the pandemic band is only two columns wide, so its label moves to the legend. */
+@media (max-width: 900px) {
+  .mix-band.pandemic { visibility: hidden; }
+  .mix-year.y-near { visibility: hidden; }
+  .phone-only { display: inline-flex; }
+}
 @media (max-width: 640px) {
   /* Columns are too narrow for the band labels and for a label every five years. */
   .mix-grid { grid-template-rows: 0 260px 20px; }
@@ -317,7 +327,11 @@ main { flex: 1; }
 .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: var(--fs-xs); white-space: nowrap; background: var(--surface-2); color: var(--text-2); }
 .chip-above { background: var(--neg-soft); color: var(--neg); }
 .chip-below { background: var(--pos-soft); color: var(--pos); }
+[data-theme="light"] .chip-below { color: oklch(0.46 0.12 155); } /* 4.5:1 contrast on the soft green */
 .dgrid-wide { grid-column: 1 / -1; }
 /* Sectors read down the first column, then the second, so the order stays highest first. */
 .dgrid-wide .dchart-rows { display: block; columns: 2 420px; column-gap: var(--s-8); }
 .dgrid-wide .dchart-row { break-inside: avoid; margin-bottom: 6px; }
+
+/* Four KPI cards on a medium screen sit two by two, not three and one. */
+@media (min-width: 521px) and (max-width: 1000px) { .kpi-row:has(> :nth-child(4)) { grid-template-columns: repeat(2, 1fr); } }

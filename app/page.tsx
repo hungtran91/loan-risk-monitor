@@ -73,7 +73,7 @@ export default function OverviewPage() {
             <span className="card-s">Newest first. Rates are to the as-of date, so recent years will rise.</span>
           </div>
         </div>
-        <div className="card-b table-wrap">
+        <div className="card-b table-wrap" tabIndex={0} role="region" aria-labelledby="cohort-t">
           <table className="table">
             <thead>
               <tr>

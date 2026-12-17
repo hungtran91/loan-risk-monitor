@@ -72,7 +72,7 @@ export default function MethodologyPage() {
             Every row read is either kept or dropped for a stated reason, and the two always add up. A loan counts
             once it was disbursed: loans that were cancelled, or committed but never paid out, are left out.
           </p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Which loans are counted">
             <table className="table">
               <tbody>
                 <tr>
@@ -156,7 +156,7 @@ export default function MethodologyPage() {
             handled and shown.
           </p>
           {rules.map((s) => (
-            <div key={s.title} className="table-wrap rules">
+            <div key={s.title} className="table-wrap rules" tabIndex={0} role="region" aria-label={s.title}>
               <table className="table">
                 <caption>{sentenceCase(s.title)}</caption>
                 <thead>

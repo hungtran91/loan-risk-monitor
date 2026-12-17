@@ -114,7 +114,7 @@ export default function StatesPage() {
             </span>
           </div>
         </div>
-        <div className="card-b table-wrap">
+        <div className="card-b table-wrap" tabIndex={0} role="region" aria-labelledby="stable-t">
           <table className="table">
             <Head first="State" years={years} />
             <tbody>
@@ -133,7 +133,7 @@ export default function StatesPage() {
             <span className="card-s">Not on the map. No rate is shown for a group with fewer than 30 loans.</span>
           </div>
         </div>
-        <div className="card-b table-wrap">
+        <div className="card-b table-wrap" tabIndex={0} role="region" aria-labelledby="terr-t">
           <table className="table">
             <Head first="Territory" years={years} />
             <tbody>
