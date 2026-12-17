@@ -317,3 +317,7 @@ main { flex: 1; }
 .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: var(--fs-xs); white-space: nowrap; background: var(--surface-2); color: var(--text-2); }
 .chip-above { background: var(--neg-soft); color: var(--neg); }
 .chip-below { background: var(--pos-soft); color: var(--pos); }
+.dgrid-wide { grid-column: 1 / -1; }
+/* Sectors read down the first column, then the second, so the order stays highest first. */
+.dgrid-wide .dchart-rows { display: block; columns: 2 420px; column-gap: var(--s-8); }
+.dgrid-wide .dchart-row { break-inside: avoid; margin-bottom: 6px; }

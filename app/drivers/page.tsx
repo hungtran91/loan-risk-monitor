@@ -35,6 +35,41 @@ export default function DriversPage() {
   const size = sections.find((s) => s.key === "size")!.rows;
   const term = sections.find((s) => s.key === "term")!.rows;
 
+  const card = (s: (typeof sections)[number]) => (
+    <section key={s.key} className={`card${s.key === "sector" ? " dgrid-wide" : ""}`} aria-labelledby={`d-${s.key}`}>
+      <div className="card-h">
+        <div className="titles">
+          <h2 className="card-t" id={`d-${s.key}`}>
+            {s.title}
+          </h2>
+          <span className="card-s">Charge-off rate, loans approved in {s.span}</span>
+        </div>
+      </div>
+      <div className="card-b">
+        <DriverChart
+          rows={s.rows}
+          us={s.us}
+          usLabel={`All loans, ${s.span}`}
+          max={s.key === "rate_type" ? scaleMax(s.rows.map((r) => r.rate), s.us) : max}
+          sectors={s.key === "sector"}
+        />
+      </div>
+      {s.key === "rate_type" && (
+        <div className="card-f">
+          <span>
+            From FY{rateFrom} only: the rate type is blank for most older loans. Compared with all loans in the same
+            years.
+          </span>
+        </div>
+      )}
+      {s.key === "sector" && (
+        <div className="card-f">
+          <span>NAICS sectors, highest rate first. Loans with no industry code are shown last.</span>
+        </div>
+      )}
+    </section>
+  );
+
   return (
     <div className="page">
       <PageHeader title="What went with higher charge-offs">
@@ -45,62 +80,30 @@ export default function DriversPage() {
       </PageHeader>
 
       <div className="dgrid">
-        {sections.map((s) => (
-          <section key={s.key} className="card" aria-labelledby={`d-${s.key}`}>
-            <div className="card-h">
-              <div className="titles">
-                <h2 className="card-t" id={`d-${s.key}`}>
-                  {s.title}
-                </h2>
-                <span className="card-s">Charge-off rate, loans approved in {s.span}</span>
-              </div>
+        {sections.filter((s) => s.key !== "sector").map(card)}
+        <section className="card" aria-labelledby="d-read">
+          <div className="card-h">
+            <div className="titles">
+              <h2 className="card-t" id="d-read">
+                Reading these charts
+              </h2>
             </div>
-            <div className="card-b">
-              <DriverChart
-                rows={s.rows}
-                us={s.us}
-                usLabel={`All loans, ${s.span}`}
-                max={s.key === "rate_type" ? scaleMax(s.rows.map((r) => r.rate), s.us) : max}
-                sectors={s.key === "sector"}
-              />
-            </div>
-            {s.key === "rate_type" && (
-              <div className="card-f">
-                <span>
-                  From FY{rateFrom} only: the rate type is blank for most older loans. Compared with all loans in the same
-                  years.
-                </span>
-              </div>
-            )}
-            {s.key === "sector" && (
-              <div className="card-f">
-                <span>NAICS sectors, highest rate first. Loans with no industry code are shown last.</span>
-              </div>
-            )}
-          </section>
-        ))}
+          </div>
+          <div className="card-b prose">
+            <p>
+              Each chart looks at one feature on its own, and the features overlap. Express loans are much smaller on
+              average ({formatUsd(avg(express))} against {formatUsd(avg(standard))} for standard loans), so the Express and
+              loan size charts partly show the same loans. A higher rate goes with a feature; it does not show the feature
+              caused the charge-offs.
+            </p>
+            <p>
+              <Link href="/methodology">How these figures are made</Link>
+            </p>
+          </div>
+        </section>
+        {sections.filter((s) => s.key === "sector").map(card)}
       </div>
 
-      <section className="card" aria-labelledby="d-read">
-        <div className="card-h">
-          <div className="titles">
-            <h2 className="card-t" id="d-read">
-              Reading these charts
-            </h2>
-          </div>
-        </div>
-        <div className="card-b prose">
-          <p>
-            Each chart looks at one feature on its own, and the features overlap. Express loans are much smaller on
-            average ({formatUsd(avg(express))} against {formatUsd(avg(standard))} for standard loans), so the Express and
-            loan size charts partly show the same loans. A higher rate goes with a feature; it does not show the feature
-            caused the charge-offs.
-          </p>
-          <p>
-            <Link href="/methodology">How these figures are made</Link>
-          </p>
-        </div>
-      </section>
     </div>
   );
 }

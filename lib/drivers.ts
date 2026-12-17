@@ -14,10 +14,10 @@ export interface DriverSection {
 export const SECTIONS: DriverSection[] = [
   { key: "size", title: "Loan size", order: "data" },
   { key: "term", title: "Loan term", order: "data" },
-  { key: "sector", title: "Industry sector", order: "rate" },
   { key: "business_age", title: "Business age", order: "data" },
   { key: "express", title: "Express or standard", order: "data" },
   { key: "rate_type", title: "Fixed or variable interest rate", order: "data" },
+  { key: "sector", title: "Industry sector", order: "rate" },
 ];
 
 export interface DriverRow {

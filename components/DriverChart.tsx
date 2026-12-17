@@ -22,8 +22,10 @@ export default function DriverChart({ rows, us, usLabel, max, sectors = false }:
           return (
             <li key={r.group} className="dchart-row">
               <span className="dchart-label">
-                {s.name}
-                {s.code && <span className="dchart-code"> {s.code}</span>}
+                <span>
+                  {s.name}
+                  {s.code && <span className="dchart-code"> · NAICS {s.code}</span>}
+                </span>
                 <span className="dchart-n">{formatCount(r.loans)} loans</span>
               </span>
               <span className="dchart-track" aria-hidden="true">
