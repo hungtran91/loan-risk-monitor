@@ -48,8 +48,8 @@ Second flagship after UK Crime Atlas (hungtran91/uk-crime-atlas), whose conventi
   job (M1). The field list in the scope is second-hand until the M2 field check confirms it.
 
 ## Stack (N24, same as UK Crime Atlas)
-Next.js 16.4.5 static site, React 19.3.1, TypeScript strict, Recharts 3.10.1, d3-geo SVG map,
-Vitest; Python 3.14 + pandas 3.1.1 pipeline, pytest; Node 24; Vercel Hobby.
+Next.js 16.5.1 static site, React 19.3.1, TypeScript strict, Recharts 3.11.3, d3-geo SVG map,
+Vitest, eslint 9; Python 3.14 + pandas 3.1.2 pipeline, pytest; Node 24; Vercel Hobby.
 
 ## Commands
 - `npm ci`, `npm test`, `npm run lint`, `npm run build`
