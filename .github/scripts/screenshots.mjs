@@ -23,6 +23,7 @@ try {
       const problems = [];
       page.on("pageerror", (e) => problems.push(e.message));
       page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
+      page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
       for (const p of PAGES) {
         const res = await page.goto(BASE + p.path, { waitUntil: "networkidle" });
         if (!res || !res.ok()) throw new Error(`${p.path} answered ${res ? res.status() : "nothing"}`);
