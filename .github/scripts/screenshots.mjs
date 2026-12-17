@@ -6,6 +6,7 @@ import { chromium } from "playwright-core";
 const BASE = "http://localhost:3000";
 const PAGES = [
   { path: "/", name: "overview" },
+  { path: "/vintage", name: "vintage" },
   { path: "/methodology", name: "methodology" },
 ];
 const WIDTHS = [1440, 390];
