@@ -17,6 +17,9 @@ updates:
       # N24 (H, 17 Dec 2026): stay on eslint 9 until Next.js's lint add-ons support eslint 10
       - dependency-name: "eslint"
         update-types: ["version-update:semver-major"]
+      # N24 (H, 23 Dec 2026): stay below TypeScript 6.1 until the lint tools (typescript-eslint) support it
+      - dependency-name: "typescript"
+        versions: [">=6.1.0"]
     groups:
       # First match wins. next and eslint-config-next are exact pins that must stay equal.
       next:
