@@ -5,6 +5,7 @@ describe("publicWording", () => {
   it("drops approval notes and the owner's initial", () => {
     expect(publicWording("Fiscal quarters (approved by H after M3, 16 Dec 2026)")).toBe("Fiscal quarters");
     expect(publicWording("Test run (added and approved by H, 16 Dec 2026)")).toBe("Test run");
+    expect(publicWording("Eslint 9 only (eslint and versions changed by H before launch, 17 Dec 2026; TypeScript added by H on 23 Dec 2026; first approved as before)")).toBe("Eslint 9 only");
     expect(publicWording("Private; H makes it public at launch")).toBe("Private; the site owner makes it public at launch");
     expect(publicWording("Mondays 02:00 UTC (9 AM Saigon); download")).toBe("Mondays 02:00 UTC; download");
   });
@@ -34,7 +35,8 @@ describe("the real rules file", () => {
     const text = loadRules()
       .flatMap((s) => s.rules.flatMap((r) => [r.name, r.choice]))
       .join("\n");
-    expect(text).not.toMatch(/approved by/i);
+    expect(text).not.toMatch(/\b(?:approved|changed|added|chosen|decided) (?:by|on|before|after)\b/i);
+    expect(text).not.toMatch(/first approved/i);
     expect(text).not.toMatch(/\bH\b/);
     expect(text).not.toMatch(/Saigon/);
   });
