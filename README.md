@@ -2,7 +2,7 @@
 
 How US small business loans backed by the SBA 7(a) programme have performed: which approval years
 lost the most, how fast losses built up after approval, and how charge-off rates differ by state,
-industry, loan size, term, business age and lender.
+industry, loan size, business age and lender.
 
 **Live site:** https://loan-risk-monitor.vercel.app
 
@@ -19,7 +19,7 @@ latest quarterly file. See [docs/PLAN.md](docs/PLAN.md) for the milestones and
 | Overview | Loans, dollars, charge-off and loss rates, and what happened to each approval year's loans |
 | Vintage curves | How each year's charge-offs built up quarter by quarter after approval |
 | States | A map and table of the charge-off rate by the borrower's state |
-| Risk drivers | Charge-off rates by loan size, term, business age, Express or standard, rate type and industry |
+| Risk drivers | Charge-off rates by loan size, business age, Express or standard, rate type and industry |
 | Lenders | Each lender with 100 or more loans against the rate expected for its approval years |
 | Methodology | Which loans are counted, how each rate is worked out, and every rule |
 

@@ -1,19 +1,19 @@
 // Risk drivers page (M7): one bar chart per loan feature, mature cohorts only (N28).
 import type { Cohort, DriverGroup, Drivers, Totals } from "@/lib/data";
 
-export type DriverKey = keyof Omit<Drivers, "rate_type_from_fy">;
+// Loan term stays in the data but has no chart (N46): SBA's file appears to change a loan's length after a write-off.
+export type DriverKey = keyof Omit<Drivers, "rate_type_from_fy" | "term">;
 
 export interface DriverSection {
   key: DriverKey;
   title: string;
-  /** "data" keeps the pipeline's order (sizes, terms run low to high); "rate" sorts highest first. */
+  /** "data" keeps the pipeline's order (sizes run low to high); "rate" sorts highest first. */
   order: "data" | "rate";
 }
 
 // Proposed N46: the charts, their order and the order of groups within each.
 export const SECTIONS: DriverSection[] = [
   { key: "size", title: "Loan size", order: "data" },
-  { key: "term", title: "Loan term", order: "data" },
   { key: "business_age", title: "Business age", order: "data" },
   { key: "express", title: "Express or standard", order: "data" },
   { key: "rate_type", title: "Fixed or variable interest rate", order: "data" },

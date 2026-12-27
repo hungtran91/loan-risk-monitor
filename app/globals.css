@@ -329,6 +329,9 @@ main { flex: 1; }
 .chip-below { background: var(--pos-soft); color: var(--pos); }
 [data-theme="light"] .chip-below { color: oklch(0.46 0.12 155); } /* 4.5:1 contrast on the soft green */
 .dgrid-wide { grid-column: 1 / -1; }
+/* The notes card takes the two places left in the last row, so no gap shows beside it. */
+@media (min-width: 950px) { .dgrid-read { grid-column: span 2; } }
+.dgrid-read .prose { max-width: 760px; }
 /* Sectors read down the first column, then the second, so the order stays highest first. */
 .dgrid-wide .dchart-rows { display: block; columns: 2 420px; column-gap: var(--s-8); }
 .dgrid-wide .dchart-row { break-inside: avoid; margin-bottom: 6px; }

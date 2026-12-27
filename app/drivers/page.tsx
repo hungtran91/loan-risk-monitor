@@ -33,7 +33,6 @@ export default function DriversPage() {
   const avg = (g: typeof express) => (g ? g.approved / g.loans : null);
 
   const size = sections.find((s) => s.key === "size")!.rows;
-  const term = sections.find((s) => s.key === "term")!.rows;
 
   const card = (s: (typeof sections)[number]) => (
     <section key={s.key} className={`card${s.key === "sector" ? " dgrid-wide" : ""}`} aria-labelledby={`d-${s.key}`}>
@@ -74,14 +73,13 @@ export default function DriversPage() {
     <div className="page">
       <PageHeader title="What went with higher charge-offs">
         The share of loans that charged off, split one loan feature at a time. Rates use loans approved in {years},
-        which have all had at least 5 years to show how they turned out. Smaller and shorter loans charged off most:{" "}
-        {formatRate(size[0].rate)} of loans {size[0].group.toLowerCase()} and {formatRate(term[0].rate)} of loans{" "}
-        {term[0].group.toLowerCase()}, against {formatRate(usAll)} for all loans.
+        which have all had at least 5 years to show how they turned out. Smaller loans charged off more often:{" "}
+        {formatRate(size[0].rate)} of loans {size[0].group.toLowerCase()}, against {formatRate(usAll)} for all loans.
       </PageHeader>
 
       <div className="dgrid">
         {sections.filter((s) => s.key !== "sector").map(card)}
-        <section className="card" aria-labelledby="d-read">
+        <section className="card dgrid-read" aria-labelledby="d-read">
           <div className="card-h">
             <div className="titles">
               <h2 className="card-t" id="d-read">
