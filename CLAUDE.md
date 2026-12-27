@@ -2,7 +2,7 @@
 
 ## Goal
 Portfolio dashboard of how US small business loans backed by the SBA 7(a) programme performed:
-charge-off and loss rates by approval year (vintage curves), state, industry, loan size, term,
+charge-off and loss rates by approval year (vintage curves), state, industry, loan size,
 business age and lender. Static Next.js site; Python/pandas pipeline; free Vercel hosting.
 Second flagship after UK Crime Atlas (hungtran91/uk-crime-atlas), whose conventions this repo copies.
 
