@@ -98,7 +98,6 @@ export interface DriverGroup extends Totals {
 export interface Drivers {
   sector: DriverGroup[];
   size: DriverGroup[];
-  term: DriverGroup[];
   business_age: DriverGroup[];
   express: DriverGroup[];
   rate_type: DriverGroup[];

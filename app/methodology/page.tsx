@@ -146,6 +146,10 @@ export default function MethodologyPage() {
               {fyRange(meta.pandemic_fys)} loans were made during the COVID-19 pandemic, when federal relief changed
               how small businesses borrowed and repaid. They are marked on every chart; compare them with care.
             </li>
+            <li>
+              Loan term is not shown, because the file appears to change a loan&apos;s length after a write-off. SBA has
+              not confirmed this.
+            </li>
             <li>Places are borrower states only. The site shows no county, city or ZIP code.</li>
           </ul>
         </Section>

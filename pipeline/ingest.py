@@ -12,7 +12,7 @@ Applies the rules in docs/RULES.md, in this order:
    charge-off rate (R5), loss rate (R6), status mix and open share (R8), still maturing (N11),
    latest cohort (N26), pandemic (N20) and crisis (N21) flags.
 5. Vintage curves (R7, N8, N9, N10).
-6. States (R11, N16), risk drivers (R12, R13, N12 to N15, N19, N25) and lenders (R10, N17, N18).
+6. States (R11, N16), risk drivers (R12, R13, N13 to N15, N19, N25) and lenders (R10, N17, N18).
    Any rate for a group under 30 loans is left blank (R9). Money is nominal (R15).
 7. Write data/*.json, data/meta.json and docs/data-check.md for H's review.
 
@@ -108,9 +108,6 @@ SECTOR_JOIN = {"31": "31-33", "32": "31-33", "33": "31-33", "44": "44-45", "45":
 # R13, N19: the upper edge belongs to the lower band.
 SIZE_BANDS = [(50_000, "Up to $50k"), (150_000, "$50k to $150k"), (350_000, "$150k to $350k"), (1_000_000, "$350k to $1M")]
 SIZE_TOP = "Over $1M"
-# N12, in months.
-TERM_BANDS = [(60, "Up to 5 years"), (120, "5 to 10 years"), (240, "10 to 20 years")]
-TERM_TOP = "Over 20 years"
 
 
 # ---------------------------------------------------------------- loading
@@ -234,7 +231,6 @@ def apply_rules(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
         as_of_date=parse_dates(df["as_of"], "as-of date", required=True),
         gross_approval=parse_money(df["gross_approval"], "gross approval", blank_is_zero=False),
         chargeoff_amount=parse_money(df["chargeoff_amount"], "charge-off amount", blank_is_zero=True),
-        term=parse_money(df["term"], "term in months", blank_is_zero=False),
     )
     return df.drop(columns=["row_fingerprint", "status", "as_of", "program"]).reset_index(drop=True), dropped
 
@@ -242,13 +238,6 @@ def apply_rules(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
 def size_band(v: pd.Series) -> pd.Series:
     out = pd.Series(SIZE_TOP, index=v.index, dtype=object)
     for edge, label in reversed(SIZE_BANDS):
-        out[v <= edge] = label
-    return out
-
-
-def term_band(v: pd.Series) -> pd.Series:
-    out = pd.Series(TERM_TOP, index=v.index, dtype=object)
-    for edge, label in reversed(TERM_BANDS):
         out[v <= edge] = label
     return out
 
@@ -294,7 +283,6 @@ def add_groups(df: pd.DataFrame, asof: date) -> pd.DataFrame:
     return df.assign(
         mature=df["fy"].isin(mature_fys),
         size_band=size_band(df["gross_approval"]),
-        term_band=term_band(df["term"]),
         sector=sector(df["naics"]),
         age_group=business_age(df["business_age"]),
         express=np.where(df["processing_method"].isin(EXPRESS_METHODS), "Express", "Standard"),
@@ -403,12 +391,10 @@ def states(df: pd.DataFrame) -> dict:
 
 def drivers(df: pd.DataFrame) -> dict:
     sizes = [label for _, label in SIZE_BANDS] + [SIZE_TOP]
-    terms = [label for _, label in TERM_BANDS] + [TERM_TOP]
     recent = df[df["fy"] >= RATE_TYPE_FROM_FY]
     return {
         "sector": dimension(df, "sector"),
         "size": dimension(df, "size_band", sizes),
-        "term": dimension(df, "term_band", terms),
         "business_age": dimension(df, "age_group", AGE_ORDER),
         "express": dimension(df, "express", ["Express", "Standard"]),
         "rate_type": dimension(recent, "rate_type", ["Fixed", "Variable", "Not recorded"]),
@@ -525,7 +511,6 @@ def report(meta: dict, overview: dict, vint: list[dict], st: dict, drv: dict, le
     L += ["", "## 5. Risk drivers (all cohorts, and mature cohorts only)"]
     table("Express against standard (N14)", drv["express"])
     table("Loan size (R13, N19)", drv["size"])
-    table("Term (N12)", drv["term"])
     table("Business age (N13)", drv["business_age"])
     table(f"Fixed or variable rate, FY{drv['rate_type_from_fy']} on (N25)", drv["rate_type"])
     table("Industry sector (R12, N15)", sorted(drv["sector"], key=lambda r: -r["loans"]))

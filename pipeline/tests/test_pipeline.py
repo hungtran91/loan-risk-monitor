@@ -141,7 +141,8 @@ def test_r9_small_groups_have_no_rate(built):
 def test_drivers_split_every_loan(built):
     out, _, meta = built
     d = load(out, "drivers")
-    for key in ("sector", "size", "term", "business_age", "express"):
+    assert "term" not in d  # N12 is retired: loan term totals are not published
+    for key in ("sector", "size", "business_age", "express"):
         assert sum(r["loans"] for r in d[key]) == meta["rows_kept"]
     groups = {r["group"] for r in d["business_age"]}
     assert groups <= set(ingest.AGE_ORDER)
@@ -151,11 +152,9 @@ def test_drivers_split_every_loan(built):
     assert sum(r["loans"] for r in d["rate_type"]) == 40 + 35 + 62  # FY2010 on only (N25)
 
 
-def test_size_and_term_band_edges():
+def test_size_band_edges():
     s = ingest.size_band(pd.Series([50000.0, 50000.01, 150000.0, 1000000.0, 1000000.5]))
     assert list(s) == ["Up to $50k", "$50k to $150k", "$50k to $150k", "$350k to $1M", "Over $1M"]
-    t = ingest.term_band(pd.Series([60.0, 61.0, 240.0, 241.0]))
-    assert list(t) == ["Up to 5 years", "5 to 10 years", "10 to 20 years", "Over 20 years"]
 
 
 def test_lenders_use_fdic_then_ncua_then_name(raw, tmp_path, monkeypatch):

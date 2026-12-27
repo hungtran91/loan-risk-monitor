@@ -1,8 +1,7 @@
 // Risk drivers page (M7): one bar chart per loan feature, mature cohorts only (N28).
 import type { Cohort, DriverGroup, Drivers, Totals } from "@/lib/data";
 
-// Loan term stays in the data but has no chart (N46): SBA's file appears to change a loan's length after a write-off.
-export type DriverKey = keyof Omit<Drivers, "rate_type_from_fy" | "term">;
+export type DriverKey = keyof Omit<Drivers, "rate_type_from_fy">;
 
 export interface DriverSection {
   key: DriverKey;

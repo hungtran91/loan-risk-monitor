@@ -16,7 +16,7 @@ Files written by `pipeline/ingest.py` (M3):
 | `overview.json` | Totals for all loans and per approval fiscal year (cohort) |
 | `vintage.json` | Cumulative charge-off rate per cohort by quarters since approval |
 | `states.json` | Totals per state, territory table, codes left out |
-| `drivers.json` | Totals by sector, loan size, term, business age, Express and rate type |
+| `drivers.json` | Totals by sector, loan size, business age, Express and rate type |
 | `lenders.json` | Lenders with at least 100 loans: actual, expected and gap |
 
 `pipeline/validate.py` checks them and appends the results to `docs/data-check.md`.
