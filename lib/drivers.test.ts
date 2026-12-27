@@ -3,9 +3,9 @@ import { drivers, overview } from "@/lib/data";
 import { SECTIONS, driverRows, matureRate, scaleMax, splitSector } from "@/lib/drivers";
 
 describe("driver sections", () => {
-  it("cover every driver in the data once, except loan term (N46)", () => {
+  it("cover every driver in the data once", () => {
     const keys = SECTIONS.map((s) => s.key).sort();
-    expect(keys).toEqual(Object.keys(drivers).filter((k) => k !== "rate_type_from_fy" && k !== "term").sort());
+    expect(keys).toEqual(Object.keys(drivers).filter((k) => k !== "rate_type_from_fy").sort());
   });
 
   it("each driver's mature loans add up to the mature total (rate type from FY2010 only)", () => {

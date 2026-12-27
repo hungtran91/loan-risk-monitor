@@ -73,7 +73,6 @@ def code_labels(o: dict) -> set[str]:
     """Texts the pipeline writes itself, never taken from a borrower field."""
     labels = set(ingest.MAP_STATES) | set(ingest.TERRITORIES) | set(ingest.AGE_ORDER)
     labels |= {label for _, label in ingest.SIZE_BANDS} | {ingest.SIZE_TOP}
-    labels |= {label for _, label in ingest.TERM_BANDS} | {ingest.TERM_TOP}
     labels |= {f"{k} {v}" for k, v in ingest.SECTORS.items()}
     labels |= {"Express", "Standard", "Fixed", "Variable", "Not recorded", "(blank)", "fdic", "ncua", "name"}
     labels |= set(ingest.STATUS_DROP.values()) | set(ingest.STATUS_GROUP.values())
@@ -182,7 +181,7 @@ def check(raw: Path | None, out: Path) -> list[tuple[str, bool, str]]:
 
     # 3. Splits add up.
     recent = sum(c["loans"] for c in ov["cohorts"] if c["fy"] >= drv["rate_type_from_fy"])
-    for key in ("sector", "size", "term", "business_age", "express", "rate_type"):
+    for key in ("sector", "size", "business_age", "express", "rate_type"):
         total = sum(r["loans"] for r in drv[key])
         want = recent if key == "rate_type" else kept
         ok(f"Driver '{key}' splits all its loans", total == want, f"{total:,} of {want:,}")

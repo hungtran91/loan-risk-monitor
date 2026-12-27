@@ -69,7 +69,7 @@ Acceptance:
 
 ## M7: Risk drivers and Lenders
 Acceptance:
-- [ ] rates by sector, size, term, business age, fixed or variable, Express (R12, R13, N12 to N15); the term chart was taken off the page later (N46, 27 Dec 2026)
+- [ ] rates by sector, size, term, business age, fixed or variable, Express (R12, R13, N12 to N15); the term chart (N46) and the term groups (N12) were taken out later, 27 Dec 2026
 - [ ] lenders with 100+ loans: actual, expected and gap (R10, N17, N18), worded as outcomes
 
 ## M8: Tests and QA

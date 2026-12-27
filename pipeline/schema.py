@@ -26,7 +26,6 @@ FIELDS: dict[str, tuple[str, ...]] = {
     "chargeoff_date": ("ChargeOffDate", "ChargeoffDate"),
     "state": ("BorrState",),
     "naics": ("NaicsCode", "NAICSCode"),
-    "term": ("TermInMonths",),
     "business_age": ("BusinessAge",),
     "processing_method": ("ProcessingMethod",),
     "rate_type": ("FixedorVariableInterestInd",),

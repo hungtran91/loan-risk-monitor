@@ -107,15 +107,6 @@ Charge-offs with no date: 26; dated before approval: 0. Both count in the headli
 | $350k to $1M | 202,878 | 8.33% | 4.97% | 155,770 | 10.70% |
 | Over $1M | 114,988 | 5.02% | 2.25% | 81,622 | 6.97% |
 
-### Term (N12)
-
-| Group | Loans | Charge-off rate | Loss rate | Mature: loans | Mature: charge-off rate |
-|---|---:|---:|---:|---:|---:|
-| Up to 5 years | 318,900 | 35.11% | 18.34% | 299,644 | 37.05% |
-| 5 to 10 years | 825,073 | 7.53% | 4.87% | 643,457 | 9.02% |
-| 10 to 20 years | 118,431 | 7.75% | 4.78% | 101,966 | 8.93% |
-| Over 20 years | 153,345 | 2.42% | 1.04% | 123,158 | 3.00% |
-
 ### Business age (N13)
 
 | Group | Loans | Charge-off rate | Loss rate | Mature: loans | Mature: charge-off rate |
@@ -227,7 +218,6 @@ Ten largest by loans:
 | Each curve ends at or below its cohort's charge-off rate | pass |  |
 | Driver 'sector' splits all its loans | pass | 1,415,749 of 1,415,749 |
 | Driver 'size' splits all its loans | pass | 1,415,749 of 1,415,749 |
-| Driver 'term' splits all its loans | pass | 1,415,749 of 1,415,749 |
 | Driver 'business_age' splits all its loans | pass | 1,415,749 of 1,415,749 |
 | Driver 'express' splits all its loans | pass | 1,415,749 of 1,415,749 |
 | Driver 'rate_type' splits all its loans | pass | 807,767 of 807,767 |
@@ -241,4 +231,4 @@ Ten largest by loans:
 | Recount FY2026 matches (N22) | pass | 34,655 loans, 3 charge-offs, $20,682,664,818.00 approved, $80,057.53 charged off |
 | No output text equals a borrower name | pass | 854 texts checked against 1,320,476 names; 1 of the code's own labels (such as a state code) are also used as a borrower name |
 
-23 of 23 checks passed.
+22 of 22 checks passed.
