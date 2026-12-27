@@ -15,11 +15,11 @@ export interface RuleSection {
 
 /**
  * Public wording: the rules file records who approved each rule and when; the site shows the rule only.
- * Approval notes in brackets are removed, the owner's initial becomes "the site owner" and the owner's city is left out.
+ * Notes in brackets on who approved, changed or added a rule are removed (N34), the owner's initial becomes "the site owner" and the owner's city is left out.
  */
 export function publicWording(text: string): string {
   return text
-    .replace(/\s*\((?:added and |changed and )?approved by H\b[^)]*\)/g, "")
+    .replace(/\s*\([^()]*\b(?:approved|changed|added|chosen|decided) by H\b[^()]*\)/g, "")
     .replace(/\s*\(9 AM Saigon\)/g, "")
     .replace(/\bH\b/g, "the site owner")
     .replace(/\s{2,}/g, " ")
